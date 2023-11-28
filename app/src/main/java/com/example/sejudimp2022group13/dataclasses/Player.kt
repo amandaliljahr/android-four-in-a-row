@@ -7,4 +7,8 @@ data class Player(
     val name: String,
     val color: String? = null,
     var isReady: Boolean = false
-)
+) {
+    fun makeMove() {
+
+    }
+}
