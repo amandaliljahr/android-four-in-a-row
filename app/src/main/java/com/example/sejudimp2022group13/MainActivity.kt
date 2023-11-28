@@ -10,19 +10,47 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
+import androidx.navigation.compose.NavHost
+import androidx.navigation.compose.composable
+import androidx.navigation.compose.rememberNavController
+import com.example.sejudimp2022group13.screens.GameScreen
+import com.example.sejudimp2022group13.screens.LobbyScreen
+import com.example.sejudimp2022group13.screens.LoginScreen
+import com.example.sejudimp2022group13.screens.MainScreen
+import com.example.sejudimp2022group13.screens.ResultScreen
+import com.example.sejudimp2022group13.screens.Screen
 import com.example.sejudimp2022group13.ui.theme.Sejudimp2022group13Theme
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContent {
+
+            val navController = rememberNavController()
+
             Sejudimp2022group13Theme {
                 // A surface container using the 'background' color from the theme
                 Surface(
                     modifier = Modifier.fillMaxSize(),
                     color = MaterialTheme.colorScheme.background
                 ) {
-                    Text(text = "Hello")
+                    NavHost(navController = navController, startDestination = Screen.Main.route){
+                        composable(route = Screen.Main.route){
+                            MainScreen(navController = navController)
+                        }
+                        composable(route = Screen.Lobby.route){
+                            LobbyScreen(navController = navController)
+                        }
+                        composable(route = Screen.Login.route){
+                            LoginScreen(navController = navController)
+                        }
+                        composable(route = Screen.Game.route){
+                            GameScreen(navController = navController)
+                        }
+                        composable(route = Screen.Result.route){
+                            ResultScreen(navController = navController)
+                        }
+                    }
                 }
             }
         }
