@@ -1,16 +1,25 @@
 package com.example.sejudimp2022group13.viewmodel
 
+import androidx.lifecycle.ViewModel
 import com.example.sejudimp2022group13.dataclasses.GameBoard
 import com.example.sejudimp2022group13.dataclasses.GameState
 import com.example.sejudimp2022group13.dataclasses.Player
+import io.garrit.android.multiplayer.ActionResult
+import io.garrit.android.multiplayer.GameResult
+import io.garrit.android.multiplayer.SupabaseCallback
+import io.garrit.android.multiplayer.SupabaseService
 
 
 //add link
-class GameViewModel {
-    private val players = mutableListOf<Player>()
+class GameViewModel: ViewModel(), SupabaseCallback {
+    private val players = mutableListOf<Player>() //lägga in färg?
     private var currentPlayerIndex = 0
     private val gameBoard = GameBoard()
     private var gameState = GameState.ONGOING
+
+    init {
+        SupabaseService.callbackHandler = this
+    }
 
     fun startGame (player1: Player, player2: Player) {
         players.clear()
@@ -53,5 +62,25 @@ class GameViewModel {
 
     fun getGameState(): GameState {
         return gameState
+    }
+
+    override suspend fun playerReadyHandler() {
+        println("Not yet implemented")
+    }
+
+    override suspend fun releaseTurnHandler() {
+        println("Not yet implemented")
+    }
+
+    override suspend fun actionHandler(x: Int, y: Int) {
+        println("Not yet implemented $x, $y")
+    }
+
+    override suspend fun answerHandler(status: ActionResult) {
+        println("Not yet implemented")
+    }
+
+    override suspend fun finishHandler(status: GameResult) {
+        println("Not yet implemented")
     }
 }
