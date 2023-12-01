@@ -17,6 +17,7 @@ import com.example.sejudimp2022group13.screens.MainScreen
 import com.example.sejudimp2022group13.screens.ResultScreen
 import com.example.sejudimp2022group13.screens.Screen
 import com.example.sejudimp2022group13.ui.theme.Sejudimp2022group13Theme
+import com.example.sejudimp2022group13.viewmodel.GameViewModel
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -24,6 +25,7 @@ class MainActivity : ComponentActivity() {
         setContent {
 
             val navController = rememberNavController()
+            val gameViewModel = GameViewModel()
 
             Sejudimp2022group13Theme {
                 // A surface container using the 'background' color from the theme
@@ -39,7 +41,7 @@ class MainActivity : ComponentActivity() {
                             LobbyScreen(navController = navController)
                         }
                         composable(route = Screen.Login.route){
-                            LoginScreen(navController = navController)
+                            LoginScreen(navController = navController, gameViewModel = gameViewModel)
                         }
                         composable(route = Screen.Game.route){
                             GameScreen(navController = navController)

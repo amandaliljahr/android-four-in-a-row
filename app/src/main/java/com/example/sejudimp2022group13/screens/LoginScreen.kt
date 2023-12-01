@@ -9,6 +9,7 @@ import androidx.compose.material3.Button
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -19,12 +20,21 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.navigation.NavController
+import com.example.sejudimp2022group13.viewmodel.GameViewModel
 import io.garrit.android.multiplayer.Player
 
 @Composable
-fun LoginScreen(navController: NavController) {
+fun LoginScreen(navController: NavController, gameViewModel: GameViewModel) {
     var playerName by remember { mutableStateOf("") }
     var errorMessage by remember { mutableStateOf<String?>(null) }
+    var isConnectingToLobby by remember { mutableStateOf(false) }
+
+    LaunchedEffect(isConnectingToLobby) {
+        if (isConnectingToLobby) {
+            gameViewModel.joinLobby(Player(name = playerName))
+            navController.navigate(Screen.Lobby.route)
+        }
+    }
 
     Column(
         modifier = Modifier
@@ -60,9 +70,7 @@ fun LoginScreen(navController: NavController) {
             onClick = {
                 if (playerName.isNotBlank()) {
                     if (playerName.length <= 20) {
-                        val player = Player(name = playerName)
-
-                        navController.navigate(Screen.Lobby.route)
+                        isConnectingToLobby = true
                     } else {
                         errorMessage = "Name must be 20 characters or less"
                     }
