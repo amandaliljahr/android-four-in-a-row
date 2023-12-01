@@ -19,7 +19,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.navigation.NavController
-import com.example.sejudimp2022group13.dataclasses.Player
+import io.garrit.android.multiplayer.Player
 
 @Composable
 fun LoginScreen(navController: NavController) {
@@ -61,6 +61,7 @@ fun LoginScreen(navController: NavController) {
                 if (playerName.isNotBlank()) {
                     if (playerName.length <= 20) {
                         val player = Player(name = playerName)
+
                         navController.navigate(Screen.Lobby.route)
                     } else {
                         errorMessage = "Name must be 20 characters or less"

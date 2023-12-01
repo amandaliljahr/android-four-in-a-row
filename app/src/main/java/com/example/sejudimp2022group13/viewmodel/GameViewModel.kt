@@ -1,86 +1,83 @@
 package com.example.sejudimp2022group13.viewmodel
 
 import androidx.lifecycle.ViewModel
-import com.example.sejudimp2022group13.dataclasses.GameBoard
-import com.example.sejudimp2022group13.dataclasses.GameState
-import com.example.sejudimp2022group13.dataclasses.Player
 import io.garrit.android.multiplayer.ActionResult
 import io.garrit.android.multiplayer.GameResult
+import io.garrit.android.multiplayer.Player
+import io.garrit.android.multiplayer.ServerState
 import io.garrit.android.multiplayer.SupabaseCallback
 import io.garrit.android.multiplayer.SupabaseService
+import kotlinx.coroutines.flow.MutableStateFlow
 
 
 //add link
 class GameViewModel: ViewModel(), SupabaseCallback {
-    private val players = mutableListOf<Player>() //lägga in färg?
-    private var currentPlayerIndex = 0
-    private val gameBoard = GameBoard()
-    private var gameState = GameState.ONGOING
+    val serverState: MutableStateFlow<ServerState> = SupabaseService.serverState
+    val player: Player? = SupabaseService.player
+    val users = SupabaseService.users
+    val games = SupabaseService.games
+    val currentGame = SupabaseService.currentGame
 
     init {
         SupabaseService.callbackHandler = this
     }
 
-    fun startGame (player1: Player, player2: Player) {
-        players.clear()
-        players.add(player1)
-        players.add(player2)
-        currentPlayerIndex = 0
-        gameBoard.resetBoard()
-        gameState = GameState.ONGOING
+    suspend fun joinLobby(player: Player) {
+        SupabaseService.joinLobby(player)
     }
 
-    private fun switchPlayer() {
-        currentPlayerIndex = (currentPlayerIndex + 1 ) % players.size
+
+    suspend fun invite(opponent: Player) {
+        SupabaseService.invite(opponent)
     }
 
-    fun makeMove(column: Int): Boolean {
-        if (gameState != GameState.ONGOING) {
-            return false
+    suspend fun acceptInvite(gameId: String) {
+        val game = SupabaseService.games.firstOrNull { it.id == gameId }
+        if (game != null) {
+            SupabaseService.acceptInvite(game)
         }
-        val currentPlayer = players[currentPlayerIndex]
-        if (gameBoard.makeMove(column, currentPlayer.color ?: "")) {
-            if (gameBoard.checkForWin(0, column)) {
-                gameState = GameState.WON
-            } else if (gameBoard.isBoardFull()) {
-                gameState = GameState.DRAW
-            } else {
-                switchPlayer()
-            }
-            return true
+    }
+
+    suspend fun declineInvite(gameId: String) {
+        val game = SupabaseService.games.firstOrNull { it.id == gameId }
+        if (game != null) {
+            SupabaseService.declineInvite(game)
         }
-        return false
     }
 
-    fun getPlayers(): List<Player> {
-        return players
+    suspend fun releaseTurn() {
+        SupabaseService.releaseTurn()
     }
 
-    fun getCurrentPlayer(): Player {
-        return players[currentPlayerIndex]
+    suspend fun sendTurn(x: Int, y: Int) {
+        SupabaseService.sendTurn(x, y)
     }
 
-    fun getGameState(): GameState {
-        return gameState
+    suspend fun sendAnswer(result: ActionResult) {
+        SupabaseService.sendAnswer(result)
+    }
+
+    suspend fun leaveGame() {
+        SupabaseService.leaveGame()
     }
 
     override suspend fun playerReadyHandler() {
-        println("Not yet implemented")
+        // Handle player ready event if needed
     }
 
     override suspend fun releaseTurnHandler() {
-        println("Not yet implemented")
+        // Handle release turn event if needed
     }
 
     override suspend fun actionHandler(x: Int, y: Int) {
-        println("Not yet implemented $x, $y")
+        // Handle action event if needed
     }
 
     override suspend fun answerHandler(status: ActionResult) {
-        println("Not yet implemented")
+        // Handle answer event if needed
     }
 
     override suspend fun finishHandler(status: GameResult) {
-        println("Not yet implemented")
+        // Handle finish event if needed
     }
 }
