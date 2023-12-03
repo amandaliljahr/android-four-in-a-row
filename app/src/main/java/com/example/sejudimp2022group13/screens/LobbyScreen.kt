@@ -1,9 +1,109 @@
 package com.example.sejudimp2022group13.screens
 
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.items
+import androidx.compose.material3.Button
+import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.rememberUpdatedState
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.dp
 import androidx.navigation.NavController
+import com.example.sejudimp2022group13.viewmodel.GameViewModel
+import io.garrit.android.multiplayer.Game
+import io.garrit.android.multiplayer.Player
+import kotlinx.coroutines.launch
 
 @Composable
-fun LobbyScreen (navController: NavController){
+fun LobbyScreen (navController: NavController, gameViewModel: GameViewModel) {
+    val connectedUsers by rememberUpdatedState(gameViewModel.users)
+    val games by rememberUpdatedState(gameViewModel.games)
+    val coroutineScope = rememberCoroutineScope()
 
+    Column(
+        modifier = Modifier
+            .fillMaxSize()
+            .padding(16.dp),
+        horizontalAlignment = Alignment.CenterHorizontally,
+        verticalArrangement = Arrangement.Center
+    ) {
+        Text("Connected Players: ", fontWeight = FontWeight.Bold)
+        LazyColumn {
+            items(connectedUsers) { user ->
+                Row (
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(8.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.SpaceBetween
+                ){
+                    Text(user.name)
+                    Button(onClick = {
+                        if (user.id != gameViewModel.player?.id) {
+                            coroutineScope.launch {
+                                gameViewModel.invite(user)
+                            }
+                        }
+                    },
+                        modifier = Modifier.padding(start = 8.dp)
+                    ) {
+                        Text("Challenge")
+                    }
+                }
+            }
+        }
+        Text("Received Challenges: ", fontWeight = FontWeight.Bold)
+        LazyColumn {
+            items(games.filter { it.player2.id == gameViewModel.player?.id }) {game ->
+                Row (
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(8.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.SpaceBetween
+                ){
+                    Text("Challenged by: ${game.player1.name}")
+                    Row(
+                        horizontalArrangement = Arrangement.spacedBy(8.dp)
+                    ) {
+                        Button(
+                            onClick = {
+                                coroutineScope.launch {
+                                    gameViewModel.acceptInvite(game.id)
+                                    navController.navigate(Screen.Game.route)
+
+                                }
+                            }
+                        ) {
+                            Text("Accept")
+                        }
+
+                        Button(
+                            onClick = {
+                                coroutineScope.launch {
+                                    gameViewModel.declineInvite(game.id)
+                                }
+                            }
+                        ) {
+                            Text("Decline")
+                        }
+                    }
+                }
+            }
+        }
+    }
 }
