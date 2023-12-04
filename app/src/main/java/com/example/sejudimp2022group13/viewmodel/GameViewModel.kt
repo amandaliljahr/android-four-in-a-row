@@ -1,6 +1,7 @@
 package com.example.sejudimp2022group13.viewmodel
 
 import androidx.lifecycle.ViewModel
+import com.example.sejudimp2022group13.dataclasses.GameBoard
 import io.garrit.android.multiplayer.ActionResult
 import io.garrit.android.multiplayer.GameResult
 import io.garrit.android.multiplayer.Player
@@ -9,14 +10,29 @@ import io.garrit.android.multiplayer.SupabaseCallback
 import io.garrit.android.multiplayer.SupabaseService
 import kotlinx.coroutines.flow.MutableStateFlow
 
-
-//add link
 class GameViewModel: ViewModel(), SupabaseCallback {
     val serverState: MutableStateFlow<ServerState> = SupabaseService.serverState
     val player: Player? = SupabaseService.player
     val users = SupabaseService.users
     val games = SupabaseService.games
     val currentGame = SupabaseService.currentGame
+    private val gameBoard = GameBoard()
+
+    val gameBoardState: Array<Array<Int>>
+        get() = gameBoard.getBoard()
+
+
+    // Expose a method to make a move in the game board
+    suspend fun makeMove(column: Int, player: Int): Boolean {
+        // Handle move result if needed
+        return gameBoard.makeMove(column, player)
+    }
+
+    // Expose a method to check for connect four
+    fun checkForConnectFour(): Boolean {
+        return gameBoard.checkForConnectFour()
+    }
+
 
     init {
         SupabaseService.callbackHandler = this

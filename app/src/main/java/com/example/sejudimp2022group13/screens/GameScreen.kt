@@ -1,9 +1,83 @@
 package com.example.sejudimp2022group13.screens
 
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxHeight
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.items
+import androidx.compose.material3.Button
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.tooling.preview.Preview
 import androidx.navigation.NavController
+import com.example.sejudimp2022group13.viewmodel.GameViewModel
 
 @Composable
-fun GameScreen (navController: NavController){
+fun GameScreen(navController: NavController, gameViewModel: GameViewModel) {
+    val gameBoardState = gameViewModel.gameBoardState
 
+    Box(
+        modifier = androidx.compose.ui.Modifier
+            .fillMaxSize()
+            .background(MaterialTheme.colorScheme.background)
+    ) {
+        // Display the game board UI using gameBoardState
+        LazyColumn {
+            items(gameBoardState) { row ->
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.SpaceBetween
+                ) {
+                    row.forEach { cell ->
+                        Button(
+                            onClick = {
+                                // To be implemented: Handle button click, make a move and more.
+                            },
+                            modifier = Modifier
+                                .weight(1f)
+                                .fillMaxHeight()
+                        ) {
+                            Text(text = cell.toString())
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+
+@Preview(showBackground = true)
+@Composable
+fun GameScreenPreview() {
+    val exampleGameBoardState = List(6) { List(7) { 0 } } // Example game board state
+
+    Box(
+        modifier = Modifier
+            .fillMaxSize()
+            .background(MaterialTheme.colorScheme.background)
+    ) {
+        LazyColumn {
+            items(exampleGameBoardState) { row ->
+                Row {
+                    row.forEach { cell ->
+                        Button(
+                            onClick = {
+                                // To be implemented: Handle button click, make a move and more.
+                            },
+                            modifier = Modifier
+                                .weight(1f)
+                        ) {
+                            Text(text = cell.toString())
+                        }
+                    }
+                }
+            }
+        }
+    }
 }
