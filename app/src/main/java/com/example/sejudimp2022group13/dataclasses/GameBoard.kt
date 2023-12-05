@@ -15,6 +15,19 @@ class GameBoard {
         return false // Column is full
     }
 
+    fun isFull(): Boolean {
+        for (row in 0 until numRows) {
+            for (col in 0 until numColumns) {
+                if (board[row][col] == 0) {
+                    // There is an empty space, the board is not full
+                    return false
+                }
+            }
+        }
+        // All spaces are filled, the board is full
+        return true
+    }
+
     fun checkForConnectFour(): Boolean {
 
         // Check horizontally
