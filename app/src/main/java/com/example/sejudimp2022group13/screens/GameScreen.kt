@@ -13,31 +13,36 @@ import androidx.compose.material3.Button
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.navigation.NavController
 import com.example.sejudimp2022group13.viewmodel.GameViewModel
+import kotlinx.coroutines.launch
 
 @Composable
 fun GameScreen(navController: NavController, gameViewModel: GameViewModel) {
     val gameBoardState = gameViewModel.gameBoardState
+    val coroutineScope = rememberCoroutineScope()
 
     Box(
-        modifier = androidx.compose.ui.Modifier
+        modifier = Modifier
             .fillMaxSize()
             .background(MaterialTheme.colorScheme.background)
     ) {
-        // Display the game board UI using gameBoardState
         LazyColumn {
             items(gameBoardState) { row ->
                 Row(
                     modifier = Modifier.fillMaxWidth(),
                     horizontalArrangement = Arrangement.SpaceBetween
                 ) {
-                    row.forEach { cell ->
+                    row.forEachIndexed { colIndex, cell ->
                         Button(
                             onClick = {
-                                // To be implemented: Handle button click, make a move and more.
+                                // Call the function to handle the move
+                                coroutineScope.launch {
+                                    gameViewModel.makeMove(colIndex)
+                                }
                             },
                             modifier = Modifier
                                 .weight(1f)

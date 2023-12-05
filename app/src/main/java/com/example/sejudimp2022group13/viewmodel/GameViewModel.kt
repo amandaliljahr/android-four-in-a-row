@@ -20,36 +20,27 @@ class GameViewModel: ViewModel(), SupabaseCallback {
 
     val gameBoardState: Array<Array<Int>>
         get() = gameBoard.getBoard()
-    enum class PlayerTurn {
-        PLAYER_1,
-        PLAYER_2
-    }
 
-    var currentPlayerTurn: PlayerTurn = PlayerTurn.PLAYER_1
-        private set
 
-    fun switchTurn() {
-        currentPlayerTurn = when (currentPlayerTurn) {
-            PlayerTurn.PLAYER_1 -> PlayerTurn.PLAYER_2
-            PlayerTurn.PLAYER_2 -> PlayerTurn.PLAYER_1
-        }
-    }
+    // Expose a method to make a move in the game board
+    suspend fun makeMove(column: Int) {
+        if (serverState.value == ServerState.GAME) {
 
-    suspend fun makeMove(column: Int): Boolean {
-        // Check if it's the current player's turn
-        if (currentPlayerTurn == PlayerTurn.PLAYER_1) {
-            // Make a move for Player 1
-            val success = gameBoard.makeMove(column, 1)
+            // Call SupabaseService to release turn
+            SupabaseService.releaseTurn()
 
-            // If the move was successful, switch to the next player's turn
-            if (success) {
-                switchTurn()
+            // Handle the move locally in the game board
+            val player = SupabaseService.player
+            if (player != null) {
+                val playerInt = if (player.id == currentGame?.player1?.id) 1 else 2
+                if (gameBoard.makeMove(column, playerInt)) {
+                    // Check for connect four
+                    if (checkForConnectFour()) {
+                        // Handle game over
+                        // Later on add redirection to resultScreen.
+                    }
+                }
             }
-
-            return success
-        } else {
-            // It's not the current player's turn
-            return false
         }
     }
 
@@ -58,6 +49,7 @@ class GameViewModel: ViewModel(), SupabaseCallback {
         return gameBoard.checkForConnectFour()
     }
 
+
     init {
         SupabaseService.callbackHandler = this
     }
@@ -65,6 +57,7 @@ class GameViewModel: ViewModel(), SupabaseCallback {
     suspend fun joinLobby(player: Player) {
         SupabaseService.joinLobby(player)
     }
+
 
     suspend fun invite(opponent: Player) {
         SupabaseService.invite(opponent)
