@@ -20,19 +20,43 @@ class GameViewModel: ViewModel(), SupabaseCallback {
 
     val gameBoardState: Array<Array<Int>>
         get() = gameBoard.getBoard()
+    enum class PlayerTurn {
+        PLAYER_1,
+        PLAYER_2
+    }
 
+    var currentPlayerTurn: PlayerTurn = PlayerTurn.PLAYER_1
+        private set
 
-    // Expose a method to make a move in the game board
-    suspend fun makeMove(column: Int, player: Int): Boolean {
-        // Handle move result if needed
-        return gameBoard.makeMove(column, player)
+    fun switchTurn() {
+        currentPlayerTurn = when (currentPlayerTurn) {
+            PlayerTurn.PLAYER_1 -> PlayerTurn.PLAYER_2
+            PlayerTurn.PLAYER_2 -> PlayerTurn.PLAYER_1
+        }
+    }
+
+    suspend fun makeMove(column: Int): Boolean {
+        // Check if it's the current player's turn
+        if (currentPlayerTurn == PlayerTurn.PLAYER_1) {
+            // Make a move for Player 1
+            val success = gameBoard.makeMove(column, 1)
+
+            // If the move was successful, switch to the next player's turn
+            if (success) {
+                switchTurn()
+            }
+
+            return success
+        } else {
+            // It's not the current player's turn
+            return false
+        }
     }
 
     // Expose a method to check for connect four
     fun checkForConnectFour(): Boolean {
         return gameBoard.checkForConnectFour()
     }
-
 
     init {
         SupabaseService.callbackHandler = this
@@ -41,7 +65,6 @@ class GameViewModel: ViewModel(), SupabaseCallback {
     suspend fun joinLobby(player: Player) {
         SupabaseService.joinLobby(player)
     }
-
 
     suspend fun invite(opponent: Player) {
         SupabaseService.invite(opponent)
