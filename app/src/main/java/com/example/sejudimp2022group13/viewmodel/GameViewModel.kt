@@ -44,6 +44,26 @@ class GameViewModel: ViewModel(), SupabaseCallback {
         }
     }
 
+    suspend fun handleUserMove(column: Int) {
+        if (serverState.value == ServerState.GAME) {
+            // Call SupabaseService to release turn
+            SupabaseService.releaseTurn()
+
+            // Handle the move locally in the game board
+            val player = player
+            if (player != null) {
+                val playerInt = if (player.id == currentGame?.player1?.id) 1 else 2
+                if (gameBoard.makeMove(column, playerInt)) {
+                    // Check for connect four
+                    if (checkForConnectFour()) {
+                        // Handle game over
+                        // Later on, add redirection to the ResultScreen.
+                    }
+                }
+            }
+        }
+    }
+
     // Expose a method to check for connect four
     fun checkForConnectFour(): Boolean {
         return gameBoard.checkForConnectFour()
@@ -57,7 +77,6 @@ class GameViewModel: ViewModel(), SupabaseCallback {
     suspend fun joinLobby(player: Player) {
         SupabaseService.joinLobby(player)
     }
-
 
     suspend fun invite(opponent: Player) {
         SupabaseService.invite(opponent)

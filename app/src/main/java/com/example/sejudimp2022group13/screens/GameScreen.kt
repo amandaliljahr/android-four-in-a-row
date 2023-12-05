@@ -41,7 +41,7 @@ fun GameScreen(navController: NavController, gameViewModel: GameViewModel) {
                             onClick = {
                                 // Call the function to handle the move
                                 coroutineScope.launch {
-                                    gameViewModel.makeMove(colIndex)
+                                    gameViewModel.handleUserMove(colIndex)
                                 }
                             },
                             modifier = Modifier
