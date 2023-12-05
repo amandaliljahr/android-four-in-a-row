@@ -58,6 +58,15 @@ class GameViewModel: ViewModel(), SupabaseCallback {
                     if (checkForConnectFour()) {
                         // Handle game over
                         // Later on, add redirection to the ResultScreen.
+                    } else {
+                        // Send the turn to the opponent
+                        SupabaseService.sendTurn(column)
+
+                        // Check for connect four again after the opponent's move
+                        if (checkForConnectFour()) {
+                            // Handle game over after the opponent's move
+                            // Later on, add redirection to the ResultScreen.
+                        }
                     }
                 }
             }
@@ -121,7 +130,13 @@ class GameViewModel: ViewModel(), SupabaseCallback {
     }
 
     override suspend fun actionHandler(x: Int, y: Int) {
-        // Handle action event if needed
+        // Handle opponent's move (x, y) received from Supabase
+        // Update local game board or state accordingly
+
+        val playerInt = if (player?.id == currentGame?.player1?.id) 1 else 2
+        gameBoard.makeMove(x, playerInt)
+
+        // Maybe later use the existing gameBoardState property instead of doing it this way
     }
 
     override suspend fun answerHandler(status: ActionResult) {
