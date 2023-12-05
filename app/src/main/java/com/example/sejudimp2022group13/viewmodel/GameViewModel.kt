@@ -23,6 +23,7 @@ class GameViewModel: ViewModel(), SupabaseCallback {
 
 
     // Expose a method to make a move in the game board
+    // Remove function?
     suspend fun makeMove(column: Int) {
         if (serverState.value == ServerState.GAME) {
 
@@ -66,6 +67,11 @@ class GameViewModel: ViewModel(), SupabaseCallback {
                         if (checkForConnectFour()) {
                             // Handle game over after the opponent's move
                             // Later on, add redirection to the ResultScreen.
+                        } else if (gameBoard.isFull()) {
+                            // Handle draw condition after the opponent's move
+                            // Later on, add redirection to the ResultScreen for a draw.
+                            // Example: navController.navigate(Screen.Result.route)
+
                         }
                     }
                 }
