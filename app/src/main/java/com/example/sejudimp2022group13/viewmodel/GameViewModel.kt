@@ -73,8 +73,10 @@ class GameViewModel: ViewModel(), SupabaseCallback {
         SupabaseService.callbackHandler = this
     }
 
-    suspend fun joinLobby(player: Player) {
-        SupabaseService.joinLobby(player)
+    fun joinLobby(player: Player) {
+        viewModelScope.launch {
+            SupabaseService.joinLobby(player)
+        }
     }
 
     fun invite(opponent: Player) {
@@ -83,7 +85,6 @@ class GameViewModel: ViewModel(), SupabaseCallback {
         }
     }
 
-    // Example method for accepting an invite
     fun acceptInvite(gameId: String) {
         viewModelScope.launch {
             val game = SupabaseService.games.firstOrNull { it.id == gameId }
@@ -93,7 +94,6 @@ class GameViewModel: ViewModel(), SupabaseCallback {
         }
     }
 
-    // Example method for declining an invite
     fun declineInvite(gameId: String) {
         viewModelScope.launch {
             val game = SupabaseService.games.firstOrNull { it.id == gameId }

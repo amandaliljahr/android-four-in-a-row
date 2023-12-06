@@ -32,9 +32,7 @@ import kotlinx.coroutines.launch
 fun LoginScreen(navController: NavController, gameViewModel: GameViewModel) {
     var playerName by remember { mutableStateOf("") }
     var errorMessage by remember { mutableStateOf<String?>(null) }
-    val coroutineScope = rememberCoroutineScope()
     val serverState by gameViewModel.serverState.collectAsState()
-
 
     LaunchedEffect(serverState) {
         when (serverState) {
@@ -81,9 +79,7 @@ fun LoginScreen(navController: NavController, gameViewModel: GameViewModel) {
             onClick = {
                 if (playerName.isNotBlank()) {
                     if (playerName.length <= 20) {
-                        coroutineScope.launch {
-                            gameViewModel.joinLobby(Player(name = playerName))
-                        }
+                        gameViewModel.joinLobby(Player(name = playerName))
                     } else {
                         errorMessage = "Name must be 20 characters or less"
                     }
