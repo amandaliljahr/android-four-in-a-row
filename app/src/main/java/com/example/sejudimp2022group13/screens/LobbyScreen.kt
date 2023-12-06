@@ -12,6 +12,7 @@ import androidx.compose.material3.Button
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -26,6 +27,7 @@ import androidx.navigation.NavController
 import com.example.sejudimp2022group13.viewmodel.GameViewModel
 import io.garrit.android.multiplayer.Game
 import io.garrit.android.multiplayer.Player
+import io.garrit.android.multiplayer.ServerState
 import kotlinx.coroutines.launch
 
 @Composable
@@ -33,6 +35,18 @@ fun LobbyScreen (navController: NavController, gameViewModel: GameViewModel) {
     val connectedUsers by rememberUpdatedState(gameViewModel.users)
     val games by rememberUpdatedState(gameViewModel.games)
     val coroutineScope = rememberCoroutineScope()
+    val serverState by gameViewModel.serverState.collectAsState()
+
+    LaunchedEffect(serverState) {
+        when (serverState) {
+            ServerState.LOADING_GAME, ServerState.GAME -> {
+                navController.navigate(Screen.Game.route)
+            }
+            else -> {
+
+            }
+        }
+    }
 
     Column(
         modifier = Modifier
@@ -53,9 +67,12 @@ fun LobbyScreen (navController: NavController, gameViewModel: GameViewModel) {
                 ){
                     Text(user.name)
                     Button(onClick = {
+                        println("Challenge button clicked")
                         if (user.id != gameViewModel.player?.id) {
                             coroutineScope.launch {
+                                println("Inviting user: ${user.name}")
                                 gameViewModel.invite(user)
+                                println("Games: ${games}")
                             }
                         }
                     },
@@ -66,6 +83,8 @@ fun LobbyScreen (navController: NavController, gameViewModel: GameViewModel) {
                 }
             }
         }
+
+
         Text("Received Challenges: ", fontWeight = FontWeight.Bold)
         LazyColumn {
             items(games.filter { it.player2.id == gameViewModel.player?.id }) {game ->

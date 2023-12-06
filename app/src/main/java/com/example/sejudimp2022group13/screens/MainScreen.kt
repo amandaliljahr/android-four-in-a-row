@@ -1,5 +1,6 @@
 package com.example.sejudimp2022group13.screens
 
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.material3.Button
@@ -15,7 +16,8 @@ fun MainScreen (navController: NavController){
     Column (
         modifier = Modifier
             .fillMaxSize(),
-            horizontalAlignment = Alignment.CenterHorizontally
+            horizontalAlignment = Alignment.CenterHorizontally,
+            verticalArrangement = Arrangement.Center
     ){
         Text("Connect Four", fontWeight = FontWeight.Bold)
         Button(onClick = {

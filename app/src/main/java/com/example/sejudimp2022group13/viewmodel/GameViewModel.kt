@@ -11,7 +11,7 @@ import io.garrit.android.multiplayer.SupabaseService
 import kotlinx.coroutines.flow.MutableStateFlow
 
 class GameViewModel: ViewModel(), SupabaseCallback {
-    val serverState: MutableStateFlow<ServerState> = SupabaseService.serverState
+    val serverState get() = SupabaseService.serverState
     val player: Player? = SupabaseService.player
     val users = SupabaseService.users
     val games = SupabaseService.games
