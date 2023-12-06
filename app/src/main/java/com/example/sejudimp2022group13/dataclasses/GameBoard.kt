@@ -105,7 +105,7 @@ class GameBoard {
         return false
     }
 
-    fun getBoard(): SnapshotStateList<SnapshotStateList<Int>> {
+    fun getGameBoard(): SnapshotStateList<SnapshotStateList<Int>> {
         return board
     }
 

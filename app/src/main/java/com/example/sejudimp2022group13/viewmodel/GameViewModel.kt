@@ -25,7 +25,7 @@ class GameViewModel: ViewModel(), SupabaseCallback {
 
     // Access the state of the game board through the getBoard function
     val gameBoardState: SnapshotStateList<SnapshotStateList<Int>>
-        get() = gameBoard.getBoard()
+        get() = gameBoard.getGameBoard()
 
     suspend fun handleUserMove(column: Int) {
         if (serverState.value == ServerState.GAME) {
