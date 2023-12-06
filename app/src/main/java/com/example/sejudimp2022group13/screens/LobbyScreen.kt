@@ -39,7 +39,10 @@ fun LobbyScreen (navController: NavController, gameViewModel: GameViewModel) {
 
     LaunchedEffect(serverState) {
         when (serverState) {
-            ServerState.LOADING_GAME, ServerState.GAME -> {
+            ServerState.LOADING_GAME -> {
+                navController.navigate(Screen.Game.route)
+            }
+            ServerState.GAME -> {
                 navController.navigate(Screen.Game.route)
             }
             else -> {
@@ -104,6 +107,7 @@ fun LobbyScreen (navController: NavController, gameViewModel: GameViewModel) {
                                 coroutineScope.launch {
                                     gameViewModel.acceptInvite(game.id)
                                     navController.navigate(Screen.Game.route)
+                                    ServerState.LOADING_GAME
 
                                 }
                             }

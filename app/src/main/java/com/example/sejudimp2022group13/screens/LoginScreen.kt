@@ -10,9 +10,11 @@ import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -22,17 +24,26 @@ import androidx.compose.ui.unit.dp
 import androidx.navigation.NavController
 import com.example.sejudimp2022group13.viewmodel.GameViewModel
 import io.garrit.android.multiplayer.Player
+import io.garrit.android.multiplayer.ServerState
+import kotlinx.coroutines.coroutineScope
+import kotlinx.coroutines.launch
 
 @Composable
 fun LoginScreen(navController: NavController, gameViewModel: GameViewModel) {
     var playerName by remember { mutableStateOf("") }
     var errorMessage by remember { mutableStateOf<String?>(null) }
-    var isConnectingToLobby by remember { mutableStateOf(false) }
+    val coroutineScope = rememberCoroutineScope()
+    val serverState by gameViewModel.serverState.collectAsState()
 
-    LaunchedEffect(isConnectingToLobby) {
-        if (isConnectingToLobby) {
-            gameViewModel.joinLobby(Player(name = playerName))
-            navController.navigate(Screen.Lobby.route)
+
+    LaunchedEffect(serverState) {
+        when (serverState) {
+            ServerState.LOADING_LOBBY -> {
+                navController.navigate(Screen.Lobby.route)
+            }
+            else -> {
+
+            }
         }
     }
 
@@ -70,7 +81,9 @@ fun LoginScreen(navController: NavController, gameViewModel: GameViewModel) {
             onClick = {
                 if (playerName.isNotBlank()) {
                     if (playerName.length <= 20) {
-                        isConnectingToLobby = true
+                        coroutineScope.launch {
+                            gameViewModel.joinLobby(Player(name = playerName))
+                        }
                     } else {
                         errorMessage = "Name must be 20 characters or less"
                     }
