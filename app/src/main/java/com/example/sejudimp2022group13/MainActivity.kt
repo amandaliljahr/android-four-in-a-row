@@ -62,7 +62,7 @@ class MainActivity : ComponentActivity() {
                                 GameScreen(navController = navController, gameViewModel = gameViewModel)
                             }
                             composable(route = Screen.Result.route){
-                                ResultScreen(navController = navController)
+                                ResultScreen(navController = navController, gameViewModel = gameViewModel)
                             }
                         }
                     }

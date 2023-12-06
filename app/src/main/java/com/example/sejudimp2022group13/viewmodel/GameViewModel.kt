@@ -115,9 +115,10 @@ class GameViewModel: ViewModel(), SupabaseCallback {
     suspend fun sendAnswer(result: ActionResult) {
         SupabaseService.sendAnswer(result)
     }
-
-    suspend fun leaveGame() {
-        SupabaseService.leaveGame()
+    fun leaveGame() {
+        viewModelScope.launch {
+            SupabaseService.leaveGame()
+        }
     }
 
     override suspend fun playerReadyHandler() {
