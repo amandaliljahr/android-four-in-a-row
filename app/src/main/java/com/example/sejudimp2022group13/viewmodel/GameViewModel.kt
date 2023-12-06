@@ -1,5 +1,6 @@
 package com.example.sejudimp2022group13.viewmodel
 
+import androidx.compose.runtime.snapshots.SnapshotStateList
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.example.sejudimp2022group13.dataclasses.GameBoard
@@ -22,8 +23,8 @@ class GameViewModel: ViewModel(), SupabaseCallback {
     val currentGame = SupabaseService.currentGame
     private val gameBoard = GameBoard()
 
-    //Does nothing right now, is supposed to access state of the game board.
-    val gameBoardState: Array<Array<Int>>
+    // Access the state of the game board through the getBoard function
+    val gameBoardState: SnapshotStateList<SnapshotStateList<Int>>
         get() = gameBoard.getBoard()
 
     suspend fun handleUserMove(column: Int) {

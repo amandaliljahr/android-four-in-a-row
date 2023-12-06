@@ -1,12 +1,28 @@
 package com.example.sejudimp2022group13.dataclasses
 
+import androidx.compose.runtime.mutableStateListOf
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.snapshots.SnapshotStateList
+
 // Add method to update the game board state to reflect disc placement
 
 class GameBoard {
     private val numRows = 6
     private val numColumns = 7
-    private val board: Array<Array<Int>> = Array(numRows) { Array(numColumns) { 0 } } //change to mutablestatelistof instead, snapshotstatelist
-                                    //init function to initialize functions
+    private val _board = mutableStateOf(mutableStateListOf<SnapshotStateList<Int>>())
+
+    init {
+        for (i in 0 until numRows) {
+            val row = SnapshotStateList<Int>()
+            for (j in 0 until numColumns) {
+                row.add(0)
+            }
+            _board.value.add(row)
+        }
+    }
+
+    //change to mutablestatelistof instead, snapshotstatelist
+    // init function to initialize functions
 
     //Add player's disc to specified column if there is space, checks if you can place
     fun makeMove(column: Int, player: Int): Boolean {
@@ -89,8 +105,17 @@ class GameBoard {
         return false
     }
 
-    fun getBoard(): Array<Array<Int>> {
+    fun getBoard(): SnapshotStateList<SnapshotStateList<Int>> {
         return board
     }
 
+    // Access the current state through the state property
+    val board: SnapshotStateList<SnapshotStateList<Int>> get() = _board.value
+
+    // Extension function to convert List to SnapshotStateList
+    private fun List<Int>.toSnapshotStateList(): SnapshotStateList<Int> {
+        return SnapshotStateList<Int>().apply {
+            addAll(this@toSnapshotStateList)
+        }
+    }
 }
