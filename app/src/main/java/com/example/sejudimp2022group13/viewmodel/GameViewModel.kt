@@ -21,7 +21,6 @@ class GameViewModel: ViewModel(), SupabaseCallback {
     val gameBoardState: Array<Array<Int>>
         get() = gameBoard.getBoard()
 
-
     // Expose a method to make a move in the game board
     // Remove function?
     suspend fun makeMove(column: Int) {
@@ -69,9 +68,9 @@ class GameViewModel: ViewModel(), SupabaseCallback {
                             // Later on, add redirection to the ResultScreen.
                         } else if (gameBoard.isFull()) {
                             // Handle draw condition after the opponent's move
+                            SupabaseService.gameFinish(GameResult.DRAW)
                             // Later on, add redirection to the ResultScreen for a draw.
                             // Example: navController.navigate(Screen.Result.route)
-
                         }
                     }
                 }
@@ -83,7 +82,6 @@ class GameViewModel: ViewModel(), SupabaseCallback {
     fun checkForConnectFour(): Boolean {
         return gameBoard.checkForConnectFour()
     }
-
 
     init {
         SupabaseService.callbackHandler = this
@@ -151,5 +149,9 @@ class GameViewModel: ViewModel(), SupabaseCallback {
 
     override suspend fun finishHandler(status: GameResult) {
         // Handle finish event if needed
+        if (status == GameResult.DRAW) {
+            // Add logic to navigate to the ResultScreen for a draw
+            // Example: navController.navigate(Screen.Result.route)
+        }
     }
 }
