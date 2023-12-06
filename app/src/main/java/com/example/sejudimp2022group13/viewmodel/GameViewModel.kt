@@ -1,6 +1,7 @@
 package com.example.sejudimp2022group13.viewmodel
 
 import androidx.lifecycle.ViewModel
+import androidx.lifecycle.viewModelScope
 import com.example.sejudimp2022group13.dataclasses.GameBoard
 import io.garrit.android.multiplayer.ActionResult
 import io.garrit.android.multiplayer.GameResult
@@ -9,6 +10,7 @@ import io.garrit.android.multiplayer.ServerState
 import io.garrit.android.multiplayer.SupabaseCallback
 import io.garrit.android.multiplayer.SupabaseService
 import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.launch
 
 class GameViewModel: ViewModel(), SupabaseCallback {
     val serverState get() = SupabaseService.serverState
@@ -91,21 +93,29 @@ class GameViewModel: ViewModel(), SupabaseCallback {
         SupabaseService.joinLobby(player)
     }
 
-    suspend fun invite(opponent: Player) {
-        SupabaseService.invite(opponent)
-    }
-
-    suspend fun acceptInvite(gameId: String) {
-        val game = SupabaseService.games.firstOrNull { it.id == gameId }
-        if (game != null) {
-            SupabaseService.acceptInvite(game)
+    fun invite(opponent: Player) {
+        viewModelScope.launch {
+            SupabaseService.invite(opponent)
         }
     }
 
-    suspend fun declineInvite(gameId: String) {
-        val game = SupabaseService.games.firstOrNull { it.id == gameId }
-        if (game != null) {
-            SupabaseService.declineInvite(game)
+    // Example method for accepting an invite
+    fun acceptInvite(gameId: String) {
+        viewModelScope.launch {
+            val game = SupabaseService.games.firstOrNull { it.id == gameId }
+            game?.let {
+                SupabaseService.acceptInvite(it)
+            }
+        }
+    }
+
+    // Example method for declining an invite
+    fun declineInvite(gameId: String) {
+        viewModelScope.launch {
+            val game = SupabaseService.games.firstOrNull { it.id == gameId }
+            game?.let {
+                SupabaseService.declineInvite(it)
+            }
         }
     }
 

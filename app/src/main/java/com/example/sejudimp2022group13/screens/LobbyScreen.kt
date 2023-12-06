@@ -70,12 +70,9 @@ fun LobbyScreen (navController: NavController, gameViewModel: GameViewModel) {
                 ){
                     Text(user.name)
                     Button(onClick = {
-                        println("Challenge button clicked")
                         if (user.id != gameViewModel.player?.id) {
                             coroutineScope.launch {
-                                println("Inviting user: ${user.name}")
                                 gameViewModel.invite(user)
-                                println("Games: ${games}")
                             }
                         }
                     },
@@ -107,7 +104,6 @@ fun LobbyScreen (navController: NavController, gameViewModel: GameViewModel) {
                                 coroutineScope.launch {
                                     gameViewModel.acceptInvite(game.id)
                                     navController.navigate(Screen.Game.route)
-                                    ServerState.LOADING_GAME
 
                                 }
                             }
