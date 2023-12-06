@@ -12,6 +12,8 @@ import io.garrit.android.multiplayer.SupabaseService
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.launch
 
+// Communication with SupabaseService to send information back and forth
+
 class GameViewModel: ViewModel(), SupabaseCallback {
     val serverState get() = SupabaseService.serverState
     val player: Player? = SupabaseService.player
@@ -20,31 +22,9 @@ class GameViewModel: ViewModel(), SupabaseCallback {
     val currentGame = SupabaseService.currentGame
     private val gameBoard = GameBoard()
 
+    //Does nothing right now, is supposed to access state of the game board.
     val gameBoardState: Array<Array<Int>>
         get() = gameBoard.getBoard()
-
-    // Expose a method to make a move in the game board
-    // Remove function?
-    suspend fun makeMove(column: Int) {
-        if (serverState.value == ServerState.GAME) {
-
-            // Call SupabaseService to release turn
-            SupabaseService.releaseTurn()
-
-            // Handle the move locally in the game board
-            val player = SupabaseService.player
-            if (player != null) {
-                val playerInt = if (player.id == currentGame?.player1?.id) 1 else 2
-                if (gameBoard.makeMove(column, playerInt)) {
-                    // Check for connect four
-                    if (checkForConnectFour()) {
-                        // Handle game over
-                        // Later on add redirection to resultScreen.
-                    }
-                }
-            }
-        }
-    }
 
     suspend fun handleUserMove(column: Int) {
         if (serverState.value == ServerState.GAME) {
@@ -54,6 +34,7 @@ class GameViewModel: ViewModel(), SupabaseCallback {
             // Handle the move locally in the game board
             val player = player
             if (player != null) {
+                // Represent current player
                 val playerInt = if (player.id == currentGame?.player1?.id) 1 else 2
                 if (gameBoard.makeMove(column, playerInt)) {
                     // Check for connect four
@@ -80,11 +61,14 @@ class GameViewModel: ViewModel(), SupabaseCallback {
         }
     }
 
+    //releaseTurn happens in the end
+
     // Expose a method to check for connect four
     fun checkForConnectFour(): Boolean {
         return gameBoard.checkForConnectFour()
     }
 
+    // Connection between the SupabaseService and GameViewModel
     init {
         SupabaseService.callbackHandler = this
     }

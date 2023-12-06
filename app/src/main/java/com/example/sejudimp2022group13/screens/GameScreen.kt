@@ -20,6 +20,10 @@ import androidx.navigation.NavController
 import com.example.sejudimp2022group13.viewmodel.GameViewModel
 import kotlinx.coroutines.launch
 
+
+// Add method to handle user input like tapping on a column to place a disc
+
+
 @Composable
 fun GameScreen(navController: NavController, gameViewModel: GameViewModel) {
     val gameBoardState = gameViewModel.gameBoardState
@@ -28,7 +32,6 @@ fun GameScreen(navController: NavController, gameViewModel: GameViewModel) {
     Box(
         modifier = Modifier
             .fillMaxSize()
-            .background(MaterialTheme.colorScheme.background)
     ) {
         LazyColumn {
             items(gameBoardState) { row ->

@@ -1,10 +1,14 @@
 package com.example.sejudimp2022group13.dataclasses
 
+// Add method to update the game board state to reflect disc placement
+
 class GameBoard {
     private val numRows = 6
     private val numColumns = 7
-    private val board: Array<Array<Int>> = Array(numRows) { Array(numColumns) { 0 } }
+    private val board: Array<Array<Int>> = Array(numRows) { Array(numColumns) { 0 } } //change to mutablestatelistof instead, snapshotstatelist
+                                    //init function to initialize functions
 
+    //Add player's disc to specified column if there is space, checks if you can place
     fun makeMove(column: Int, player: Int): Boolean {
         for (row in numRows -1 downTo 0) {
             if (board[row][column] == 0) {
