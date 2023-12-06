@@ -84,7 +84,7 @@ fun LobbyScreen (navController: NavController, gameViewModel: GameViewModel) {
 
         Text("Received Challenges: ", fontWeight = FontWeight.Bold)
         LazyColumn {
-            items(games.filter { it.player2.id == gameViewModel.player?.id }) {game ->
+            items(games) {game ->
                 Row (
                     modifier = Modifier
                         .fillMaxWidth()
