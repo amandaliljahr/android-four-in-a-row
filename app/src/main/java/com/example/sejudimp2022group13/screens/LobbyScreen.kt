@@ -34,7 +34,6 @@ import kotlinx.coroutines.launch
 fun LobbyScreen (navController: NavController, gameViewModel: GameViewModel) {
     val connectedUsers by rememberUpdatedState(gameViewModel.users)
     val games by rememberUpdatedState(gameViewModel.games)
-    val coroutineScope = rememberCoroutineScope()
     val serverState by gameViewModel.serverState.collectAsState()
 
     LaunchedEffect(serverState) {
@@ -71,9 +70,7 @@ fun LobbyScreen (navController: NavController, gameViewModel: GameViewModel) {
                     Text(user.name)
                     Button(onClick = {
                         if (user.id != gameViewModel.player?.id) {
-                            coroutineScope.launch {
-                                gameViewModel.invite(user)
-                            }
+                            gameViewModel.invite(user)
                         }
                     },
                         modifier = Modifier.padding(start = 8.dp)
@@ -101,11 +98,8 @@ fun LobbyScreen (navController: NavController, gameViewModel: GameViewModel) {
                     ) {
                         Button(
                             onClick = {
-                                coroutineScope.launch {
-                                    gameViewModel.acceptInvite(game.id)
-                                    navController.navigate(Screen.Game.route)
-
-                                }
+                                gameViewModel.acceptInvite(game.id)
+                                navController.navigate(Screen.Game.route)
                             }
                         ) {
                             Text("Accept")
@@ -113,9 +107,7 @@ fun LobbyScreen (navController: NavController, gameViewModel: GameViewModel) {
 
                         Button(
                             onClick = {
-                                coroutineScope.launch {
-                                    gameViewModel.declineInvite(game.id)
-                                }
+                                gameViewModel.declineInvite(game.id)
                             }
                         ) {
                             Text("Decline")
