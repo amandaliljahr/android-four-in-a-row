@@ -17,7 +17,6 @@ import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.navigation.NavController
 import com.example.sejudimp2022group13.viewmodel.GameViewModel
@@ -49,7 +48,6 @@ fun GameScreen(navController: NavController, gameViewModel: GameViewModel) {
                     horizontalArrangement = Arrangement.SpaceBetween
                 ) {
                     row.forEachIndexed { colIndex, cell ->
-                        val playerColor = if (cell == 1) Color.Green else Color.Magenta
                         Button(
                             onClick = {
                                 // Call the function to handle the move
@@ -61,7 +59,7 @@ fun GameScreen(navController: NavController, gameViewModel: GameViewModel) {
                                 .weight(1f)
                                 .fillMaxHeight()
                         ) {
-                            Text(text = cell.toString(), color = playerColor)
+                            Text(text = cell.toString())
                         }
                     }
                 }
