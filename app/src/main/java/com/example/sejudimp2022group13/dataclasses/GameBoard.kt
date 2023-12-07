@@ -105,9 +105,6 @@ class GameBoard {
         return false
     }
 
-    fun getGameBoard(): SnapshotStateList<SnapshotStateList<Int>> {
-        return board
-    }
 
     // Access the current state through the state property
     val board: SnapshotStateList<SnapshotStateList<Int>> get() = _board.value

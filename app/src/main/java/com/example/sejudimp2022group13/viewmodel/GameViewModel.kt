@@ -25,40 +25,35 @@ class GameViewModel: ViewModel(), SupabaseCallback {
 
     // Access the state of the game board through the getBoard function
     val gameBoardState: SnapshotStateList<SnapshotStateList<Int>>
-        get() = gameBoard.getGameBoard()
-
+        get() = gameBoard.board
     suspend fun handleUserMove(column: Int) {
-        if (serverState.value == ServerState.GAME) {
-            // Call SupabaseService to release turn
-            SupabaseService.releaseTurn()
+        if (serverState.value != ServerState.GAME) {
+            return
+        }
 
-            // Handle the move locally in the game board
-            val player = player
-            if (player != null) {
-                // Represent current player
-                val playerInt = if (player.id == currentGame?.player1?.id) 1 else 2
-                if (gameBoard.makeMove(column, playerInt)) {
-                    // Check for connect four
-                    if (checkForConnectFour()) {
-                        // Handle game over
-                        // Later on, add redirection to the ResultScreen.
-                    } else {
-                        // Send the turn to the opponent
-                        SupabaseService.sendTurn(column)
+        val player = player ?: return
 
-                        // Check for connect four again after the opponent's move
-                        if (checkForConnectFour()) {
-                            // Handle game over after the opponent's move
-                            // Later on, add redirection to the ResultScreen.
-                        } else if (gameBoard.isFull()) {
-                            // Handle draw condition after the opponent's move
-                            SupabaseService.gameFinish(GameResult.DRAW)
-                            // Later on, add redirection to the ResultScreen for a draw.
-                            // Example: navController.navigate(Screen.Result.route)
-                        }
-                    }
-                }
+        // Represent current player
+        val playerInt = if (player.id == currentGame?.player1?.id) 1 else 2
+
+        // Call SupabaseService to send the turn to the opponent
+        // Handle the move locally in the game board
+        if (gameBoard.makeMove(column, playerInt)) {
+            SupabaseService.sendTurn(column)
+            // Check for connect four
+            if (checkForConnectFour()) {
+                // Handle game over
+                // Later on, add redirection to the ResultScreen.
+            } else if (gameBoard.isFull()) {
+                // Handle draw condition after the opponent's move
+                SupabaseService.gameFinish(GameResult.DRAW)
+                // Later on, add redirection to the ResultScreen for a draw.
+                // Example: navController.navigate(Screen.Result.route)
+            } else {
+                SupabaseService.releaseTurn()
+
             }
+            // Call SupabaseService to release turn at the end
         }
     }
 
