@@ -18,7 +18,7 @@ import androidx.navigation.NavController
 import androidx.navigation.compose.currentBackStackEntryAsState
 import com.example.sejudimp2022group13.viewmodel.GameViewModel
 import io.garrit.android.multiplayer.GameResult
-import io.garrit.android.multiplayer.SupabaseService
+
 
 @Composable
 fun ResultScreen (navController: NavController, gameViewModel: GameViewModel){

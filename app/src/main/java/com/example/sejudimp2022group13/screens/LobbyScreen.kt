@@ -17,7 +17,6 @@ import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
@@ -27,16 +26,15 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.navigation.NavController
 import com.example.sejudimp2022group13.viewmodel.GameViewModel
-import io.garrit.android.multiplayer.Game
-import io.garrit.android.multiplayer.Player
 import io.garrit.android.multiplayer.ServerState
-import kotlinx.coroutines.launch
+
 
 @Composable
 fun LobbyScreen (navController: NavController, gameViewModel: GameViewModel) {
     val connectedUsers by rememberUpdatedState(gameViewModel.users)
     val games by rememberUpdatedState(gameViewModel.games)
     val serverState by gameViewModel.serverState.collectAsState()
+    var buttonTextMap by remember { mutableStateOf(mapOf<String, String>()) }
 
     LaunchedEffect(serverState) {
         when (serverState) {
@@ -70,15 +68,17 @@ fun LobbyScreen (navController: NavController, gameViewModel: GameViewModel) {
                     horizontalArrangement = Arrangement.SpaceBetween
                 ){
                     Text(user.name)
+                    val userButtonText = buttonTextMap[user.id] ?: "Challenge"
                     Button(onClick = {
                         if (user.id != gameViewModel.player?.id) {
                             gameViewModel.invite(user)
+                            buttonTextMap = buttonTextMap + (user.id to "Challenge Sent")
                         }
                     },
                         modifier = Modifier.padding(start = 8.dp),
                         colors = ButtonDefaults.buttonColors(containerColor = Color.Black, contentColor = Color.White)
                     ) {
-                        Text("Challenge")
+                        Text(userButtonText)
                     }
                 }
             }
@@ -122,3 +122,4 @@ fun LobbyScreen (navController: NavController, gameViewModel: GameViewModel) {
         }
     }
 }
+
