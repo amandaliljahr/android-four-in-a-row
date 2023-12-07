@@ -13,6 +13,8 @@ import androidx.compose.material3.Button
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
@@ -28,6 +30,12 @@ import kotlinx.coroutines.launch
 fun GameScreen(navController: NavController, gameViewModel: GameViewModel) {
     val gameBoardState = gameViewModel.gameBoardState
     val coroutineScope = rememberCoroutineScope()
+    val gameResult by gameViewModel.gameResult.collectAsState()
+
+    // Set the callback for navigation in the ViewModel
+    gameViewModel.onNavigateToResultScreen = {
+        navController.navigate(Screen.Result.route)
+    }
 
     Box(
         modifier = Modifier
@@ -56,6 +64,11 @@ fun GameScreen(navController: NavController, gameViewModel: GameViewModel) {
                     }
                 }
             }
+        }
+
+        // Check for gameResult and navigate accordingly
+        if (gameResult != null) {
+            navController.navigate(Screen.Result.route)
         }
     }
 }

@@ -11,6 +11,7 @@ import io.garrit.android.multiplayer.ServerState
 import io.garrit.android.multiplayer.SupabaseCallback
 import io.garrit.android.multiplayer.SupabaseService
 import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.launch
 
 // Communication with SupabaseService to send information back and forth
@@ -22,10 +23,17 @@ class GameViewModel: ViewModel(), SupabaseCallback {
     val games = SupabaseService.games
     val currentGame = SupabaseService.currentGame
     private val gameBoard = GameBoard()
+    private val _gameResult = MutableStateFlow<GameResult?>(null)
+    val gameResult: StateFlow<GameResult?> = _gameResult
+    // Callback that is set from GameScreen to handle navigation when game finishes
+    var onNavigateToResultScreen: () -> Unit = {}
 
     // Access the state of the game board through the getBoard function
     val gameBoardState: SnapshotStateList<SnapshotStateList<Int>>
         get() = gameBoard.board
+
+    // Handles user moves and checks for win or draw
+    // Calls gameFinish and sets the appropriate result (win or draw)
     suspend fun handleUserMove(column: Int) {
         if (serverState.value != ServerState.GAME) {
             return
@@ -43,6 +51,7 @@ class GameViewModel: ViewModel(), SupabaseCallback {
             // Check for connect four
             if (checkForConnectFour()) {
                 // Handle game over
+                SupabaseService.gameFinish(GameResult.WIN) // Assuming it's a win
                 // Later on, add redirection to the ResultScreen.
             } else if (gameBoard.isFull()) {
                 // Handle draw condition after the opponent's move
@@ -138,11 +147,20 @@ class GameViewModel: ViewModel(), SupabaseCallback {
         // Handle answer event if needed
     }
 
+    //Updates gameResult state flow with provided game result
+    // Trigger the callback to navigate to the ResultScreen
+
     override suspend fun finishHandler(status: GameResult) {
+        _gameResult.value = status
         // Handle finish event if needed
-        if (status == GameResult.DRAW) {
-            // Add logic to navigate to the ResultScreen for a draw
-            // Example: navController.navigate(Screen.Result.route)
+        when (status) {
+            GameResult.WIN -> {
+                onNavigateToResultScreen.invoke()
+
+            }
+            else -> {
+                onNavigateToResultScreen.invoke()
+            }
         }
     }
 }
