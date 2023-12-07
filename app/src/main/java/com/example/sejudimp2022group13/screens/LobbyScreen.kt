@@ -38,11 +38,11 @@ fun LobbyScreen (navController: NavController, gameViewModel: GameViewModel) {
 
     LaunchedEffect(serverState) {
         when (serverState) {
+            ServerState.GAME,
             ServerState.LOADING_GAME -> {
+                println("")
                 navController.navigate(Screen.Game.route)
-            }
-            ServerState.GAME -> {
-                navController.navigate(Screen.Game.route)
+                gameViewModel.playerReady()
             }
             else -> {
 

@@ -25,16 +25,19 @@ class GameViewModel: ViewModel(), SupabaseCallback {
         get() = SupabaseService.serverState
     val player: Player?
         get() = SupabaseService.player
-    val users = SupabaseService.users
-    val games = SupabaseService.games
-    val currentGame = SupabaseService.currentGame
+    val users
+        get() = SupabaseService.users
+    val games
+        get() = SupabaseService.games
+    val currentGame
+        get() = SupabaseService.currentGame
     private val gameBoard = GameBoard()
     private val _gameResult = MutableStateFlow<GameResult?>(null)
     val gameResult: StateFlow<GameResult?> = _gameResult
     // Callback that is set from GameScreen to handle navigation when game finishes
-    var onNavigateToResultScreen: () -> Unit = {}
+    var onNavigateToResultScreen: (GameResult) -> Unit = {}
 
-    private val _isPlayerTurn = MutableStateFlow(true)
+    private val _isPlayerTurn = MutableStateFlow(false)
     val isPlayerTurn: StateFlow<Boolean> = _isPlayerTurn
 
     // Access the state of the game board through the getBoard function
@@ -46,44 +49,62 @@ class GameViewModel: ViewModel(), SupabaseCallback {
     // Handles user moves and checks for win or draw
     // Calls gameFinish and sets the appropriate result (win or draw)
     suspend fun handleUserMove(column: Int) {
-        if (serverState.value != ServerState.GAME) {
+        println("handleUserMove 1 c: $column")
+
+        if (!_isPlayerTurn.value){
             return
         }
 
+        if (serverState.value != ServerState.GAME) {
+            return
+        }
+        println("handleUserMove 2")
+
         val player = player ?: return
+
+        println("handleUserMove 3 ${player.id} | ${currentGame?.player1?.id} | ${currentGame?.player1} | $currentGame | ${SupabaseService.currentGame}")
 
         // Represent current player
         val playerInt = if (player.id == currentGame?.player1?.id) 1 else 2
 
+        println("handleUserMove 4 playerInt: $playerInt")
+
         // Call SupabaseService to send the turn to the opponent
         // Handle the move locally in the game board
         if (gameBoard.makeMove(column, playerInt)) {
-            SupabaseService.sendTurn(column)
+            println("handleUserMove 5")
             // Check for connect four
             if (checkForConnectFour()) {
+
+                println("handleUserMove 6")
                 // Handle game over
-                SupabaseService.gameFinish(GameResult.WIN) // Assuming it's a win
+                SupabaseService.gameFinish(GameResult.LOSE) // Assuming it's a win
                 // Later on, add redirection to the ResultScreen.
+                _gameResult.value = GameResult.WIN
+                // Handle finish event if needed
+                onNavigateToResultScreen(GameResult.WIN)
             } else if (gameBoard.isFull()) {
+
+                println("handleUserMove 7")
                 // Handle draw condition after the opponent's move
                 SupabaseService.gameFinish(GameResult.DRAW)
                 // Later on, add redirection to the ResultScreen for a draw.
                 // Example: navController.navigate(Screen.Result.route)
             } else {
+                _isPlayerTurn.value = false
+                println("handleUserMove 8")
+                println("Sending turn: $column")
+                SupabaseService.sendTurn(column)
+                println("Releasing turn")
                 SupabaseService.releaseTurn()
-
             }
             // Call SupabaseService to release turn at the end
-        }
+        } else println("handleUserMove Invalid move")
     }
 
     //skapa en variabel som håller koll på vems tur det är,
     // varje gång releaseturnhandle anropas ändras variablen
     // till false, att det inte är din tur
-
-
-    var isPlayer1Turn = true
-
 
 
     //releaseTurn happens in the end
@@ -128,17 +149,13 @@ class GameViewModel: ViewModel(), SupabaseCallback {
         }
     }
 
-    suspend fun releaseTurn() {
-        SupabaseService.releaseTurn()
+    fun playerReady() {
+        println("Sending playerReady")
+        viewModelScope.launch {
+            SupabaseService.playerReady()
+        }
     }
 
-    suspend fun sendTurn(x: Int, y: Int) {
-        SupabaseService.sendTurn(x, y)
-    }
-
-    suspend fun sendAnswer(result: ActionResult) {
-        SupabaseService.sendAnswer(result)
-    }
     fun leaveGame() {
         viewModelScope.launch {
             SupabaseService.leaveGame()
@@ -146,23 +163,29 @@ class GameViewModel: ViewModel(), SupabaseCallback {
     }
 
     override suspend fun playerReadyHandler() {
+        println("PlayerReadyHandler ${player?.id} ${currentGame?.player1?.id}")
         // Handle player ready event if needed
+        _isPlayerTurn.value = player?.id == currentGame?.player1?.id
+        println("PlayerReadyHandler ${_isPlayerTurn.value}")
     }
 
     //keep track of
     override suspend fun releaseTurnHandler() {
+        println("Release turn handler")
         _isPlayerTurn.value = true
     }
 
     override suspend fun actionHandler(x: Int, y: Int) {
         // Handle opponent's move (x, y) received from Supabase
         // Update local game board or state accordingly
+        println("actionHandler: $x")
 
-        val playerInt = if (player?.id == currentGame?.player1?.id) 1 else 2
+        val playerInt = if (player?.id == currentGame?.player1?.id) 2 else 1
+        println("actionHandler playerInt: $playerInt")
         gameBoard.makeMove(x, playerInt)
 
         // Update the isPlayerTurn value for the opponent
-        _isPlayerTurn.value = !_isPlayerTurn.value
+        //_isPlayerTurn.value = !_isPlayerTurn.value
 
         // Maybe later use the existing gameBoardState property instead of doing it this way
     }
@@ -175,16 +198,9 @@ class GameViewModel: ViewModel(), SupabaseCallback {
     // Trigger the callback to navigate to the ResultScreen
 
     override suspend fun finishHandler(status: GameResult) {
+        println("finishHandler $status")
         _gameResult.value = status
         // Handle finish event if needed
-        when (status) {
-            GameResult.WIN -> {
-                onNavigateToResultScreen.invoke()
-
-            }
-            else -> {
-                onNavigateToResultScreen.invoke()
-            }
-        }
+        onNavigateToResultScreen(status)
     }
 }

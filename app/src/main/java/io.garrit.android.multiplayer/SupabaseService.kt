@@ -1,5 +1,6 @@
 package io.garrit.android.multiplayer
 
+import android.util.Log
 import androidx.compose.runtime.mutableStateListOf
 import io.github.jan.supabase.createSupabaseClient
 import io.github.jan.supabase.realtime.PresenceAction
@@ -166,6 +167,7 @@ object SupabaseService {
             _lobbyJobs.add(gameInvitations)
             val gameAccepts = lobby.broadcastFlow<Game>(BroadcastEvent.ACCEPT.name)
                 .onEach { game ->
+                    Log.d("gameAccepts", "$game")
                     if (game.player1.id == player.id) {
                         joinGame(game)
                     }
@@ -212,6 +214,7 @@ object SupabaseService {
         println("Subscribe to the channel")
         val playerReadyJob = gameChannel.broadcastFlow<GameEvent>(BroadcastEvent.GAME_EVENT.name)
             .onEach { event ->
+                Log.d("OnGameMessageReceived", "$event")
                 when(event.type) {
                     GameEventType.PLAYER_READY -> {
                         callbackHandler?.playerReadyHandler()
@@ -271,6 +274,7 @@ object SupabaseService {
     }
 
     private suspend fun sendMessageToLobby(event: BroadcastEvent, message: JsonObject) {
+        Log.d("sendMessageToLobby", "event: $event, message: $message")
         _lobby?.broadcast(
             event = event.name,
             message = message
@@ -311,6 +315,7 @@ object SupabaseService {
     }
 
     private suspend fun sendMessageToGame(event: BroadcastEvent, message: JsonObject) {
+        Log.d("sendMessageToGame", "event: $event, message: $message")
         _game?.broadcast(
             event = event.name,
             message = message

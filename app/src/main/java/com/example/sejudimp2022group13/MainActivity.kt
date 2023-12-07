@@ -62,6 +62,7 @@ class MainActivity : ComponentActivity() {
                                 GameScreen(navController = navController, gameViewModel = gameViewModel)
                             }
                             composable(route = Screen.Result.route){
+                                println("MainActivity Result: ${it.arguments?.getString("result")}")
                                 ResultScreen(navController = navController, gameViewModel = gameViewModel)
                             }
                         }

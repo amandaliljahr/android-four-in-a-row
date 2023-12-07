@@ -23,7 +23,7 @@ import io.garrit.android.multiplayer.GameResult
 @Composable
 fun ResultScreen (navController: NavController, gameViewModel: GameViewModel){
     val navBackStackEntry by navController.currentBackStackEntryAsState()
-    val result = navBackStackEntry?.arguments?.getSerializable("result") as? GameResult
+    val result = navBackStackEntry?.arguments?.getString("result")
 
     Column (
         modifier = Modifier
@@ -32,24 +32,24 @@ fun ResultScreen (navController: NavController, gameViewModel: GameViewModel){
         verticalArrangement = Arrangement.Center,
         horizontalAlignment = Alignment.CenterHorizontally
     ){
-        Text("Game Result: ${result?.name}", fontWeight = FontWeight.Bold)
+        Text("Game Result: $result", fontWeight = FontWeight.Bold)
 
         when (result) {
-            GameResult.WIN -> {
+            "win" -> {
                 Text("Congratulations! You won!")
             }
-            GameResult.LOSE -> {
+            "lose" -> {
                 Text("You lost! Better luck next time!")
             }
-            GameResult.DRAW -> {
+            "draw" -> {
                 Text("It's a draw!")
             }
-            GameResult.SURRENDER -> {
+            "surrender" -> {
                 Text("You surrendered.")
             }
 
             else -> {
-
+                println("Unknown result! $result")
             }
         }
 

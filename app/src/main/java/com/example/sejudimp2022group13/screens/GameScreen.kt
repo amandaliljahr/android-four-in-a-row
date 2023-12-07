@@ -25,6 +25,7 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.NavController
 import com.example.sejudimp2022group13.dataclasses.GameBoard
 import com.example.sejudimp2022group13.viewmodel.GameViewModel
+import io.garrit.android.multiplayer.GameResult
 import kotlinx.coroutines.launch
 
 
@@ -42,7 +43,16 @@ fun GameScreen(navController: NavController, gameViewModel: GameViewModel, gameB
 
     // Set the callback for navigation in the ViewModel
     gameViewModel.onNavigateToResultScreen = {
-        navController.navigate(Screen.Result.route)
+        println("onNavigateToResultScreen Result: $it")
+        val route = Screen.Result.route.replace("{result}", when(it) {
+            GameResult.LOSE -> "lose"
+            GameResult.WIN -> "win"
+            GameResult.DRAW -> "draw"
+            GameResult.SURRENDER -> "surrender"
+            else -> "unknown"
+        })
+        println("route: $route")
+        navController.navigate(route)
     }
 
     Box(
@@ -63,6 +73,11 @@ fun GameScreen(navController: NavController, gameViewModel: GameViewModel, gameB
                                     gameViewModel.handleUserMove(colIndex)
                                 }
                             },
+                            colors = ButtonDefaults.buttonColors(containerColor = when {
+                                cellColor.isGreen.value -> Color.Green
+                                cellColor.isMagenta.value -> Color.Magenta
+                                else -> Color.Red
+                            }),
                             modifier = Modifier
                                 .weight(1f)
                                 .fillMaxHeight()
@@ -75,9 +90,9 @@ fun GameScreen(navController: NavController, gameViewModel: GameViewModel, gameB
         }
 
         // Check for gameResult and navigate accordingly
-        if (gameResult != null) {
-            navController.navigate(Screen.Result.route)
-        }
+        //if (gameResult != null) {
+        //    navController.navigate(Screen.Result.route)
+        //}
     }
 }
 

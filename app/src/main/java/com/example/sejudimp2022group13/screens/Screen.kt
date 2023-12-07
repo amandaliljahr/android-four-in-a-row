@@ -5,5 +5,5 @@ sealed class Screen (val route: String) {
     object Login : Screen(route = "login")
     object Lobby : Screen(route = "lobby")
     object Game : Screen(route = "game")
-    object Result : Screen (route = "result")
+    object Result : Screen(route = "result/{result}")
 }
