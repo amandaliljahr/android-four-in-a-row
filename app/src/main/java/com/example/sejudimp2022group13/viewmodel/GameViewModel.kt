@@ -1,9 +1,12 @@
 package com.example.sejudimp2022group13.viewmodel
 
+import androidx.compose.runtime.MutableState
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.snapshots.SnapshotStateList
 import androidx.compose.ui.graphics.Color
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.example.sejudimp2022group13.dataclasses.Cell
 import com.example.sejudimp2022group13.dataclasses.GameBoard
 import io.garrit.android.multiplayer.ActionResult
 import io.garrit.android.multiplayer.GameResult
@@ -31,11 +34,14 @@ class GameViewModel: ViewModel(), SupabaseCallback {
     // Callback that is set from GameScreen to handle navigation when game finishes
     var onNavigateToResultScreen: () -> Unit = {}
 
+    private val _isPlayerTurn = MutableStateFlow(true)
+    val isPlayerTurn: StateFlow<Boolean> = _isPlayerTurn
+
     // Access the state of the game board through the getBoard function
-    val gameBoardState: SnapshotStateList<SnapshotStateList<Color>>
-        get() = gameBoard.board
+    val gameBoardState: List<List<Cell>>
+        get() = gameBoard.gameGrid
 
-
+//if statements , releaseturnsets to false, releaseturnhandler sets to true, check if its my tr
 
     // Handles user moves and checks for win or draw
     // Calls gameFinish and sets the appropriate result (win or draw)
@@ -70,6 +76,15 @@ class GameViewModel: ViewModel(), SupabaseCallback {
             // Call SupabaseService to release turn at the end
         }
     }
+
+    //skapa en variabel som håller koll på vems tur det är,
+    // varje gång releaseturnhandle anropas ändras variablen
+    // till false, att det inte är din tur
+
+
+    var isPlayer1Turn = true
+
+
 
     //releaseTurn happens in the end
 
@@ -134,8 +149,9 @@ class GameViewModel: ViewModel(), SupabaseCallback {
         // Handle player ready event if needed
     }
 
+    //keep track of
     override suspend fun releaseTurnHandler() {
-        // Handle release turn event if needed
+        _isPlayerTurn.value = true
     }
 
     override suspend fun actionHandler(x: Int, y: Int) {
@@ -144,6 +160,9 @@ class GameViewModel: ViewModel(), SupabaseCallback {
 
         val playerInt = if (player?.id == currentGame?.player1?.id) 1 else 2
         gameBoard.makeMove(x, playerInt)
+
+        // Update the isPlayerTurn value for the opponent
+        _isPlayerTurn.value = !_isPlayerTurn.value
 
         // Maybe later use the existing gameBoardState property instead of doing it this way
     }

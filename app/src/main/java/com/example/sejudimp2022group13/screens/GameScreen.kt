@@ -20,7 +20,10 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.tooling.preview.Preview
+import androidx.lifecycle.ViewModel
+import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.NavController
+import com.example.sejudimp2022group13.dataclasses.GameBoard
 import com.example.sejudimp2022group13.viewmodel.GameViewModel
 import kotlinx.coroutines.launch
 
@@ -29,10 +32,13 @@ import kotlinx.coroutines.launch
 
 
 @Composable
-fun GameScreen(navController: NavController, gameViewModel: GameViewModel) {
+fun GameScreen(navController: NavController, gameViewModel: GameViewModel, gameBoardViewModel: GameBoard = viewModel()) {
     val gameBoardState = gameViewModel.gameBoardState
     val coroutineScope = rememberCoroutineScope()
     val gameResult by gameViewModel.gameResult.collectAsState()
+
+
+    val gameBoard = gameBoardViewModel.createGameBoard()
 
     // Set the callback for navigation in the ViewModel
     gameViewModel.onNavigateToResultScreen = {
