@@ -48,7 +48,7 @@ class MainActivity : ComponentActivity() {
                             .fillMaxSize()
                             .background(brush = gradientBrush)
                     ){
-                        NavHost(navController = navController, startDestination = Screen.Main.route){
+                        NavHost(navController = navController, startDestination = Screen.Game.route){
                             composable(route = Screen.Main.route){
                                 MainScreen(navController = navController)
                             }

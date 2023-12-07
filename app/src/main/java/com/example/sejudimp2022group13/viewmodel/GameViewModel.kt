@@ -27,6 +27,7 @@ class GameViewModel: ViewModel(), SupabaseCallback {
     private val gameBoard = GameBoard()
     private val _gameResult = MutableStateFlow<GameResult?>(null)
     val gameResult: StateFlow<GameResult?> = _gameResult
+
     // Callback that is set from GameScreen to handle navigation when game finishes
     var onNavigateToResultScreen: () -> Unit = {}
 
@@ -48,8 +49,10 @@ class GameViewModel: ViewModel(), SupabaseCallback {
 
         // Call SupabaseService to send the turn to the opponent
         // Handle the move locally in the game board
-        if (gameBoard.makeMove(column, playerInt)) {
+        val moveResult = gameBoard.makeMove(column, playerInt)
+        moveResult?.let { result ->
             SupabaseService.sendTurn(column)
+
             // Check for connect four
             if (checkForConnectFour()) {
                 // Handle game over
@@ -62,11 +65,15 @@ class GameViewModel: ViewModel(), SupabaseCallback {
                 // Example: navController.navigate(Screen.Result.route)
             } else {
                 SupabaseService.releaseTurn()
-
             }
+
             // Call SupabaseService to release turn at the end
         }
     }
+
+
+    // ... existing code ...
+
 
     //releaseTurn happens in the end
 

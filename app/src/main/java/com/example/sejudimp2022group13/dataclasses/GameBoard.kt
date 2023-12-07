@@ -21,18 +21,20 @@ class GameBoard {
         }
     }
 
+    data class MoveResult(val player: Int, val color: Int)
+
     //change to mutablestatelistof instead, snapshotstatelist
     // init function to initialize functions
 
     //Add player's disc to specified column if there is space, checks if you can place
-    fun makeMove(column: Int, player: Int): Boolean {
+    fun makeMove(column: Int, player: Int): MoveResult? {
         for (row in numRows -1 downTo 0) {
             if (board[row][column] == 0) {
                 board[row][column] = player
-                return true
+                return MoveResult(player, board[row][column])
             }
         }
-        return false // Column is full
+        return null // Column is full
     }
 
     fun isFull(): Boolean {
