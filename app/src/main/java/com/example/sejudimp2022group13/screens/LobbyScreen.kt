@@ -60,6 +60,7 @@ fun LobbyScreen (navController: NavController, gameViewModel: GameViewModel) {
         Text("Connected Players: ", fontWeight = FontWeight.Bold)
         LazyColumn {
             items(connectedUsers) { user ->
+                if (user.id != gameViewModel.player?.id) {
                 Row (
                     modifier = Modifier
                         .fillMaxWidth()
@@ -69,16 +70,19 @@ fun LobbyScreen (navController: NavController, gameViewModel: GameViewModel) {
                 ){
                     Text(user.name)
                     val userButtonText = buttonTextMap[user.id] ?: "Challenge"
-                    Button(onClick = {
-                        if (user.id != gameViewModel.player?.id) {
-                            gameViewModel.invite(user)
-                            buttonTextMap = buttonTextMap + (user.id to "Challenge Sent")
+                        Button(
+                            onClick = {
+                                gameViewModel.invite(user)
+                                buttonTextMap = buttonTextMap + (user.id to "Challenge Sent")
+                            },
+                            modifier = Modifier.padding(start = 8.dp),
+                            colors = ButtonDefaults.buttonColors(
+                                containerColor = Color.Black,
+                                contentColor = Color.White
+                            )
+                        ) {
+                            Text(userButtonText)
                         }
-                    },
-                        modifier = Modifier.padding(start = 8.dp),
-                        colors = ButtonDefaults.buttonColors(containerColor = Color.Black, contentColor = Color.White)
-                    ) {
-                        Text(userButtonText)
                     }
                 }
             }

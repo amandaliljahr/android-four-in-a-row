@@ -17,8 +17,10 @@ import kotlinx.coroutines.launch
 // Communication with SupabaseService to send information back and forth
 
 class GameViewModel: ViewModel(), SupabaseCallback {
-    val serverState get() = SupabaseService.serverState
-    val player: Player? = SupabaseService.player
+    val serverState
+        get() = SupabaseService.serverState
+    val player: Player?
+        get() = SupabaseService.player
     val users = SupabaseService.users
     val games = SupabaseService.games
     val currentGame = SupabaseService.currentGame
