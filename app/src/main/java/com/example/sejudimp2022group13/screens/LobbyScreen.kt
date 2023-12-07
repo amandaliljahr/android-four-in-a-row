@@ -61,25 +61,22 @@ fun LobbyScreen (navController: NavController, gameViewModel: GameViewModel) {
         LazyColumn {
             items(connectedUsers) { user ->
                 if (user.id != gameViewModel.player?.id) {
-                Row (
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .padding(8.dp),
-                    verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.SpaceBetween
-                ){
-                    Text(user.name)
-                    val userButtonText = buttonTextMap[user.id] ?: "Challenge"
+                    Row (
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .padding(8.dp),
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.SpaceBetween
+                    ){
+                        Text(user.name)
+                        val userButtonText = buttonTextMap[user.id] ?: "Challenge"
                         Button(
                             onClick = {
                                 gameViewModel.invite(user)
                                 buttonTextMap = buttonTextMap + (user.id to "Challenge Sent")
                             },
                             modifier = Modifier.padding(start = 8.dp),
-                            colors = ButtonDefaults.buttonColors(
-                                containerColor = Color.Black,
-                                contentColor = Color.White
-                            )
+                            colors = ButtonDefaults.buttonColors(containerColor = Color.Black, contentColor = Color.White)
                         ) {
                             Text(userButtonText)
                         }
