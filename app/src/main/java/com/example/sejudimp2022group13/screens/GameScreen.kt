@@ -10,6 +10,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -48,8 +49,7 @@ fun GameScreen(navController: NavController, gameViewModel: GameViewModel) {
                     modifier = Modifier.fillMaxWidth(),
                     horizontalArrangement = Arrangement.SpaceBetween
                 ) {
-                    row.forEachIndexed { colIndex, cell ->
-                        val playerColor = if (cell == 1) Color.Green else Color.Magenta
+                    row.forEachIndexed { colIndex, cellColor ->
                         Button(
                             onClick = {
                                 // Call the function to handle the move
@@ -61,7 +61,7 @@ fun GameScreen(navController: NavController, gameViewModel: GameViewModel) {
                                 .weight(1f)
                                 .fillMaxHeight()
                         ) {
-                            Text(text = cell.toString(), color = playerColor)
+                            // Optionally, you can include content here
                         }
                     }
                 }
@@ -72,6 +72,18 @@ fun GameScreen(navController: NavController, gameViewModel: GameViewModel) {
         if (gameResult != null) {
             navController.navigate(Screen.Result.route)
         }
+    }
+}
+
+@Composable
+fun GameBoardViewCell(cell: Color) {
+    // You can customize how each cell is displayed, e.g., using GameBoardView
+    Box(
+        modifier = Modifier
+            .fillMaxSize()
+            .background(MaterialTheme.colorScheme.background)
+    ) {
+        Text(text = cell.toString())
     }
 }
 
