@@ -11,6 +11,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextFieldColors
@@ -26,8 +27,10 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import androidx.navigation.NavController
 import com.example.sejudimp2022group13.viewmodel.GameViewModel
 import io.garrit.android.multiplayer.Player
@@ -62,14 +65,19 @@ fun LoginScreen(navController: NavController, gameViewModel: GameViewModel) {
         Column(
             modifier = Modifier
                 .background(Color.Transparent)
-                .border(5.dp, Color.Black)
+                .border(2.dp, Color.Black, MaterialTheme.shapes.medium)
                 .padding(16.dp)
                 .fillMaxWidth(),
             horizontalAlignment = Alignment.CenterHorizontally,
             verticalArrangement = Arrangement.Center
         ) {
 
-            Text("Create Player", fontWeight = FontWeight.Bold)
+            Text(
+                text = "Create Player",
+                fontSize = 25.sp,
+                fontWeight = FontWeight.Bold,
+                fontFamily = FontFamily.Serif,
+                )
 
             OutlinedTextField(
                 value = playerName,
@@ -109,7 +117,11 @@ fun LoginScreen(navController: NavController, gameViewModel: GameViewModel) {
                     .padding(8.dp),
                 colors = ButtonDefaults.buttonColors(containerColor = Color.Black, contentColor = Color.White)
             ) {
-                Text("Go to Lobby")
+                Text(
+                    text= "Go to Lobby",
+                    fontSize = 18.sp,
+                    fontFamily = FontFamily.Serif,
+                    )
             }
         }
     }

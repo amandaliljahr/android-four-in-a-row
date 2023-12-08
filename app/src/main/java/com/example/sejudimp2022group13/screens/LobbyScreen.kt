@@ -22,8 +22,10 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import androidx.navigation.NavController
 import com.example.sejudimp2022group13.viewmodel.GameViewModel
 import io.garrit.android.multiplayer.ServerState
@@ -59,7 +61,12 @@ fun LobbyScreen (navController: NavController, gameViewModel: GameViewModel) {
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.Center
     ) {
-        Text("Connected Players: ", fontWeight = FontWeight.Bold)
+        Text(
+            text = "Connected Players: ",
+            fontWeight = FontWeight.Bold,
+            fontSize = 28.sp,
+            fontFamily = FontFamily.Serif,
+            )
         LazyColumn {
             items(connectedUsers) { user ->
                 if (user.id != gameViewModel.player?.id) {
@@ -80,15 +87,23 @@ fun LobbyScreen (navController: NavController, gameViewModel: GameViewModel) {
                             modifier = Modifier.padding(start = 8.dp),
                             colors = ButtonDefaults.buttonColors(containerColor = Color.Black, contentColor = Color.White)
                         ) {
-                            Text(userButtonText)
+                            Text(
+                                userButtonText,
+                                fontSize = 18.sp,
+                                fontFamily = FontFamily.Serif,
+                            )
                         }
                     }
                 }
             }
         }
 
-
-        Text("Received Challenges: ", fontWeight = FontWeight.Bold)
+        Text(
+            text = "Received Challenges: ",
+            fontWeight = FontWeight.Bold,
+            fontSize = 28.sp,
+            fontFamily = FontFamily.Serif,
+        )
         LazyColumn {
             items(games) {game ->
                 Row (
@@ -98,7 +113,11 @@ fun LobbyScreen (navController: NavController, gameViewModel: GameViewModel) {
                     verticalAlignment = Alignment.CenterVertically,
                     horizontalArrangement = Arrangement.SpaceBetween
                 ){
-                    Text("Challenged by: ${game.player1.name}")
+                    Text(
+                        text = "Challenged by: ${game.player1.name}",
+                        fontSize = 18.sp,
+                        fontFamily = FontFamily.Serif,
+                        )
                     Row(
                         horizontalArrangement = Arrangement.spacedBy(8.dp)
                     ) {
@@ -108,16 +127,23 @@ fun LobbyScreen (navController: NavController, gameViewModel: GameViewModel) {
                             },
                             colors = ButtonDefaults.buttonColors(containerColor = Color.Black, contentColor = Color.White)
                         ) {
-                            Text("Accept")
+                            Text(
+                                text = "Accept",
+                                fontSize = 18.sp,
+                                fontFamily = FontFamily.Serif,
+                            )
                         }
-
                         Button(
                             onClick = {
                                 gameViewModel.declineInvite(game.id)
                             },
                             colors = ButtonDefaults.buttonColors(containerColor = Color.Black, contentColor = Color.White)
                         ) {
-                            Text("Decline")
+                            Text(
+                                text = "Decline",
+                                fontSize = 18.sp,
+                                fontFamily = FontFamily.Serif,
+                                )
                         }
                     }
                 }

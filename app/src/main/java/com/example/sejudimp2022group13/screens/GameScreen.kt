@@ -88,7 +88,7 @@ fun GameScreen(navController: NavController, gameViewModel: GameViewModel, gameB
                                     }
                                 },
                                 colors = ButtonDefaults.buttonColors(containerColor = when {
-                                    cellColor.isGreen.value -> Color(0xFF3E99E9)
+                                    cellColor.isGreen.value -> Color(0xFF1B6FB9)
                                     cellColor.isMagenta.value -> Color(0xFFF830CD)
                                     else -> Color.White
                                 }),
