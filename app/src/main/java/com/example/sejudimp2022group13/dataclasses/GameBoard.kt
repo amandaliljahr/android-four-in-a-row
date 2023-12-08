@@ -7,8 +7,6 @@ import androidx.compose.runtime.snapshots.SnapshotStateList
 import androidx.compose.ui.graphics.Color
 import androidx.lifecycle.ViewModel
 
-// Add method to update the game board state to reflect disc placement
-
 
 data class Cell(
     val isGreen: MutableState<Boolean> = mutableStateOf(false),

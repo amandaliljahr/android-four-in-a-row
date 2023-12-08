@@ -18,8 +18,6 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.launch
 
-// Communication with SupabaseService to send information back and forth
-
 class GameViewModel: ViewModel(), SupabaseCallback {
     val serverState
         get() = SupabaseService.serverState
@@ -33,7 +31,7 @@ class GameViewModel: ViewModel(), SupabaseCallback {
         get() = SupabaseService.currentGame
     private val gameBoard = GameBoard()
     private val _gameResult = MutableStateFlow<GameResult?>(null)
-    val gameResult: StateFlow<GameResult?> = _gameResult
+    //val gameResult: StateFlow<GameResult?> = _gameResult
     // Callback that is set from GameScreen to handle navigation when game finishes
     var onNavigateToResultScreen: (GameResult) -> Unit = {}
 
@@ -44,9 +42,6 @@ class GameViewModel: ViewModel(), SupabaseCallback {
     val gameBoardState: List<List<Cell>>
         get() = gameBoard.gameGrid
 
-//if statements , releaseturnsets to false, releaseturnhandler sets to true, check if its my tr
-
-    // Handles user moves and checks for win or draw
     // Calls gameFinish and sets the appropriate result (win or draw)
     suspend fun handleUserMove(column: Int) {
         println("handleUserMove 1 c: $column")
@@ -54,19 +49,15 @@ class GameViewModel: ViewModel(), SupabaseCallback {
         if (!_isPlayerTurn.value){
             return
         }
-
         if (serverState.value != ServerState.GAME) {
             return
         }
         println("handleUserMove 2")
-
         val player = player ?: return
-
         println("handleUserMove 3 ${player.id} | ${currentGame?.player1?.id} | ${currentGame?.player1} | $currentGame | ${SupabaseService.currentGame}")
 
         // Represent current player
         val playerInt = if (player.id == currentGame?.player1?.id) 1 else 2
-
         println("handleUserMove 4 playerInt: $playerInt")
 
         // Call SupabaseService to send the turn to the opponent
@@ -75,16 +66,12 @@ class GameViewModel: ViewModel(), SupabaseCallback {
             println("handleUserMove 5")
             // Check for connect four
             if (checkForConnectFour()) {
-
                 println("handleUserMove 6")
                 // Handle game over
                 SupabaseService.gameFinish(GameResult.LOSE) // Assuming it's a win
-                // Later on, add redirection to the ResultScreen.
                 _gameResult.value = GameResult.WIN
-                // Handle finish event if needed
                 onNavigateToResultScreen(GameResult.WIN)
             } else if (gameBoard.isFull()) {
-
                 println("handleUserMove 7")
                 // Handle draw condition after the opponent's move
                 SupabaseService.gameFinish(GameResult.DRAW)
@@ -101,13 +88,6 @@ class GameViewModel: ViewModel(), SupabaseCallback {
             // Call SupabaseService to release turn at the end
         } else println("handleUserMove Invalid move")
     }
-
-    //skapa en variabel som håller koll på vems tur det är,
-    // varje gång releaseturnhandle anropas ändras variablen
-    // till false, att det inte är din tur
-
-
-    //releaseTurn happens in the end
 
     // Expose a method to check for connect four
     fun checkForConnectFour(): Boolean {
@@ -183,11 +163,6 @@ class GameViewModel: ViewModel(), SupabaseCallback {
         val playerInt = if (player?.id == currentGame?.player1?.id) 2 else 1
         println("actionHandler playerInt: $playerInt")
         gameBoard.makeMove(x, playerInt)
-
-        // Update the isPlayerTurn value for the opponent
-        //_isPlayerTurn.value = !_isPlayerTurn.value
-
-        // Maybe later use the existing gameBoardState property instead of doing it this way
     }
 
     override suspend fun answerHandler(status: ActionResult) {

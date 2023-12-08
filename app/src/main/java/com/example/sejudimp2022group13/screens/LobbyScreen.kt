@@ -28,7 +28,6 @@ import androidx.navigation.NavController
 import com.example.sejudimp2022group13.viewmodel.GameViewModel
 import io.garrit.android.multiplayer.ServerState
 
-
 @Composable
 fun LobbyScreen (navController: NavController, gameViewModel: GameViewModel) {
     val connectedUsers by rememberUpdatedState(gameViewModel.users)
