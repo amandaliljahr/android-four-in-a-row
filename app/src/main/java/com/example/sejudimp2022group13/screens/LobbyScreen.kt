@@ -3,9 +3,11 @@ package com.example.sejudimp2022group13.screens
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material3.Button
@@ -105,21 +107,25 @@ fun LobbyScreen (navController: NavController, gameViewModel: GameViewModel) {
             fontFamily = FontFamily.Serif,
         )
         LazyColumn {
-            items(games) {game ->
-                Row (
+            items(games) { game ->
+                Column(
                     modifier = Modifier
                         .fillMaxWidth()
                         .padding(8.dp),
-                    verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.SpaceBetween
-                ){
+                    horizontalAlignment = Alignment.CenterHorizontally
+                ) {
                     Text(
                         text = "Challenged by: ${game.player1.name}",
                         fontSize = 18.sp,
                         fontFamily = FontFamily.Serif,
-                        )
+                    )
+
                     Row(
-                        horizontalArrangement = Arrangement.spacedBy(8.dp)
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .padding(top = 8.dp),
+                        horizontalArrangement = Arrangement.Center,
+                        verticalAlignment = Alignment.CenterVertically
                     ) {
                         Button(
                             onClick = {
@@ -133,6 +139,7 @@ fun LobbyScreen (navController: NavController, gameViewModel: GameViewModel) {
                                 fontFamily = FontFamily.Serif,
                             )
                         }
+                        Spacer(modifier = Modifier.width(16.dp))
                         Button(
                             onClick = {
                                 gameViewModel.declineInvite(game.id)
@@ -143,7 +150,7 @@ fun LobbyScreen (navController: NavController, gameViewModel: GameViewModel) {
                                 text = "Decline",
                                 fontSize = 18.sp,
                                 fontFamily = FontFamily.Serif,
-                                )
+                            )
                         }
                     }
                 }

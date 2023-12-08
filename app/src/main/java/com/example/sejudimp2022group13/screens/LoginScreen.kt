@@ -113,7 +113,6 @@ fun LoginScreen(navController: NavController, gameViewModel: GameViewModel) {
                     }
                 },
                 modifier = Modifier
-                    .fillMaxWidth()
                     .padding(8.dp),
                 colors = ButtonDefaults.buttonColors(containerColor = Color.Black, contentColor = Color.White)
             ) {
