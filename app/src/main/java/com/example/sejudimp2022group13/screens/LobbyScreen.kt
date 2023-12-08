@@ -39,9 +39,12 @@ fun LobbyScreen (navController: NavController, gameViewModel: GameViewModel) {
         when (serverState) {
             ServerState.GAME,
             ServerState.LOADING_GAME -> {
-                println("")
+                println("Navigating to GameScreen")
                 navController.navigate(Screen.Game.route)
                 gameViewModel.playerReady()
+            }
+            ServerState.LOBBY -> {
+                println("In lobby state")
             }
             else -> {
 

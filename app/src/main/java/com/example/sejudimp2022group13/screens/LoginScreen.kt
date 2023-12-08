@@ -1,6 +1,9 @@
 package com.example.sejudimp2022group13.screens
 
+import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -50,55 +53,64 @@ fun LoginScreen(navController: NavController, gameViewModel: GameViewModel) {
         }
     }
 
-    Column(
+    Box (
         modifier = Modifier
             .fillMaxSize()
             .padding(16.dp),
-        horizontalAlignment = Alignment.CenterHorizontally,
-        verticalArrangement = Arrangement.Center
-    ) {
-
-        Text("Create Player", fontWeight = FontWeight.Bold)
-
-        OutlinedTextField(
-            value = playerName,
-            onValueChange = {
-                playerName = it
-                errorMessage = null
-            },
-            label = { Text("Enter your name") },
+        contentAlignment = Alignment.Center
+    ){
+        Column(
             modifier = Modifier
-                .fillMaxWidth()
-                .padding(8.dp),
-            colors = TextFieldDefaults.outlinedTextFieldColors(focusedBorderColor = Color.Black, unfocusedBorderColor = Color.White)
-        )
-
-        errorMessage?.let {
-            Text(
-                text = it,
-                color = Color.Red,
-                modifier = Modifier.padding(8.dp)
-            )
-        }
-
-        Button(
-            onClick = {
-                if (playerName.isNotBlank()) {
-                    if (playerName.length <= 20) {
-                        gameViewModel.joinLobby(Player(name = playerName))
-                    } else {
-                        errorMessage = "Name must be 20 characters or less"
-                    }
-                } else {
-                    errorMessage = "Please enter a valid player name"
-                }
-            },
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(8.dp),
-            colors = ButtonDefaults.buttonColors(containerColor = Color.Black, contentColor = Color.White)
+                .background(Color.Transparent)
+                .border(5.dp, Color.Black)
+                .padding(16.dp)
+                .fillMaxWidth(),
+            horizontalAlignment = Alignment.CenterHorizontally,
+            verticalArrangement = Arrangement.Center
         ) {
-            Text("Go to Lobby")
+
+            Text("Create Player", fontWeight = FontWeight.Bold)
+
+            OutlinedTextField(
+                value = playerName,
+                onValueChange = {
+                    playerName = it
+                    errorMessage = null
+                },
+                label = { Text("Enter your name") },
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(8.dp),
+                colors = TextFieldDefaults.outlinedTextFieldColors(focusedBorderColor = Color.Black, unfocusedBorderColor = Color.White)
+            )
+
+            errorMessage?.let {
+                Text(
+                    text = it,
+                    color = Color.Red,
+                    modifier = Modifier.padding(8.dp)
+                )
+            }
+
+            Button(
+                onClick = {
+                    if (playerName.isNotBlank()) {
+                        if (playerName.length <= 20) {
+                            gameViewModel.joinLobby(Player(name = playerName))
+                        } else {
+                            errorMessage = "Name must be 20 characters or less"
+                        }
+                    } else {
+                        errorMessage = "Please enter a valid player name"
+                    }
+                },
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(8.dp),
+                colors = ButtonDefaults.buttonColors(containerColor = Color.Black, contentColor = Color.White)
+            ) {
+                Text("Go to Lobby")
+            }
         }
     }
 }

@@ -8,6 +8,8 @@ import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -15,14 +17,29 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.navigation.NavController
+import androidx.navigation.NavOptions
 import androidx.navigation.compose.currentBackStackEntryAsState
 import com.example.sejudimp2022group13.viewmodel.GameViewModel
 import io.garrit.android.multiplayer.GameResult
+import io.garrit.android.multiplayer.ServerState
 
 @Composable
 fun ResultScreen (navController: NavController, gameViewModel: GameViewModel){
     val navBackStackEntry by navController.currentBackStackEntryAsState()
     val result = navBackStackEntry?.arguments?.getString("result")
+    val serverState by gameViewModel.serverState.collectAsState()
+
+    LaunchedEffect(serverState) {
+        when (serverState) {
+            ServerState.LOBBY -> {
+                navController.navigate(Screen.Lobby.route)
+            }
+            else -> {
+
+            }
+        }
+    }
+
 
     Column (
         modifier = Modifier
@@ -53,8 +70,11 @@ fun ResultScreen (navController: NavController, gameViewModel: GameViewModel){
         }
 
         Button(onClick = {
-            navController.navigate(Screen.Lobby.route)
-            gameViewModel.leaveGame()
+            val navOptions = NavOptions.Builder()
+                .setPopUpTo(Screen.Lobby.route, inclusive = true)
+                .build()
+            println("Navigating to Lobby...")
+            navController.navigate(Screen.Lobby.route, navOptions)
         },
             colors = ButtonDefaults.buttonColors(containerColor = Color.Black, contentColor = Color.White)
         ) {
