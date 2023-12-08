@@ -97,9 +97,9 @@ fun GameScreen(navController: NavController, gameViewModel: GameViewModel, gameB
             }
             Text(
                 text = if (isPlayerTurn) {
-                    "Your Turn"
+                    "Your turn, ${gameViewModel.currentPlayerName}!"
                 } else {
-                    "Opponent's Turn"
+                    "${gameViewModel.opponentPlayerName}'s turn!"
                 },
                 color = Color.Black,
                 style = TextStyle(

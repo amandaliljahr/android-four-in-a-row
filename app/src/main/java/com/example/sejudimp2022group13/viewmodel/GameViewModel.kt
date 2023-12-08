@@ -29,6 +29,19 @@ class GameViewModel: ViewModel(), SupabaseCallback {
         get() = SupabaseService.games
     val currentGame
         get() = SupabaseService.currentGame
+
+    val currentPlayerName: String?
+        get() = player?.name
+
+    val opponentPlayerName: String?
+        get() = currentGame?.let {
+            if (player?.id == it.player1?.id) {
+                it.player2?.name
+            } else {
+                it.player1?.name
+            }
+        }
+
     private val gameBoard = GameBoard()
     private val _gameResult = MutableStateFlow<GameResult?>(null)
     //val gameResult: StateFlow<GameResult?> = _gameResult
@@ -75,6 +88,8 @@ class GameViewModel: ViewModel(), SupabaseCallback {
                 println("handleUserMove 7")
                 // Handle draw condition after the opponent's move
                 SupabaseService.gameFinish(GameResult.DRAW)
+                _gameResult.value = GameResult.DRAW
+                onNavigateToResultScreen(GameResult.DRAW)
                 // Later on, add redirection to the ResultScreen for a draw.
                 // Example: navController.navigate(Screen.Result.route)
             } else {
@@ -178,4 +193,8 @@ class GameViewModel: ViewModel(), SupabaseCallback {
         // Handle finish event if needed
         onNavigateToResultScreen(status)
     }
+
+
+
+
 }
