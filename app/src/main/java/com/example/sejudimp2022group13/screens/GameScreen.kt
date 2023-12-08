@@ -5,6 +5,7 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -86,10 +87,17 @@ fun GameScreen(navController: NavController, gameViewModel: GameViewModel, gameB
                                     else -> Color.White
                                 }),
                                 modifier = Modifier
+                                    .aspectRatio(1f) // Make the button a circle
                                     .weight(1f)
                                     .fillMaxHeight()
+                                    .padding(4.dp)
                             ) {
-                                // Optionally, you can include content here
+                                Box(
+                                    modifier = Modifier
+                                        .background(Color.White, MaterialTheme.shapes.medium)
+                                        .fillMaxSize()
+                                ) {
+                                }
                             }
                         }
                     }
@@ -109,12 +117,10 @@ fun GameScreen(navController: NavController, gameViewModel: GameViewModel, gameB
                 ),
                 modifier = Modifier
                     .padding(top = 16.dp)
-
+                    .align(Alignment.CenterHorizontally)
             )
         }
     }
 }
-
-
 
 
