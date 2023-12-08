@@ -1,6 +1,8 @@
 package com.example.sejudimp2022group13.screens
 
+import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -12,6 +14,7 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -63,12 +66,19 @@ fun LobbyScreen (navController: NavController, gameViewModel: GameViewModel) {
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.Center
     ) {
-        Text(
-            text = "Connected Players: ",
-            fontWeight = FontWeight.Bold,
-            fontSize = 28.sp,
-            fontFamily = FontFamily.Serif,
+        Box (
+            modifier = Modifier
+                .fillMaxWidth()
+                .border(2.dp, Color.Black, MaterialTheme.shapes.medium)
+                .padding(8.dp)
+        ){
+            Text(
+                text = "Connected Players: ",
+                fontWeight = FontWeight.Bold,
+                fontSize = 28.sp,
+                fontFamily = FontFamily.Serif,
             )
+        }
         LazyColumn {
             items(connectedUsers) { user ->
                 if (user.id != gameViewModel.player?.id) {
@@ -79,7 +89,7 @@ fun LobbyScreen (navController: NavController, gameViewModel: GameViewModel) {
                         verticalAlignment = Alignment.CenterVertically,
                         horizontalArrangement = Arrangement.SpaceBetween
                     ){
-                        Text(user.name)
+                        Text(user.name, fontSize = 18.sp, fontWeight = FontWeight.Bold)
                         val userButtonText = buttonTextMap[user.id] ?: "Challenge"
                         Button(
                             onClick = {
@@ -99,13 +109,19 @@ fun LobbyScreen (navController: NavController, gameViewModel: GameViewModel) {
                 }
             }
         }
-
-        Text(
-            text = "Received Challenges: ",
-            fontWeight = FontWeight.Bold,
-            fontSize = 28.sp,
-            fontFamily = FontFamily.Serif,
-        )
+        Box (
+            modifier = Modifier
+                .fillMaxWidth()
+                .border(2.dp, Color.Black, MaterialTheme.shapes.medium)
+                .padding(8.dp)
+        ){
+            Text(
+                text = "Received Challenges: ",
+                fontWeight = FontWeight.Bold,
+                fontSize = 28.sp,
+                fontFamily = FontFamily.Serif,
+            )
+        }
         LazyColumn {
             items(games) { game ->
                 Column(
@@ -116,8 +132,9 @@ fun LobbyScreen (navController: NavController, gameViewModel: GameViewModel) {
                 ) {
                     Text(
                         text = "Challenged by: ${game.player1.name}",
-                        fontSize = 18.sp,
+                        fontSize = 20.sp,
                         fontFamily = FontFamily.Serif,
+                        fontWeight = FontWeight.Bold
                     )
 
                     Row(

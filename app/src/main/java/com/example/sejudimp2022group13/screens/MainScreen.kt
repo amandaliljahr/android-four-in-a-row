@@ -61,7 +61,7 @@ fun MainScreen(navController: NavController) {
                     text = "Start",
                     fontSize = 18.sp,
                     fontFamily = FontFamily.Serif
-                    )
+                )
             }
         }
     }

@@ -1,12 +1,8 @@
 package com.example.sejudimp2022group13.dataclasses
 
 import androidx.compose.runtime.MutableState
-import androidx.compose.runtime.mutableStateListOf
 import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.snapshots.SnapshotStateList
-import androidx.compose.ui.graphics.Color
 import androidx.lifecycle.ViewModel
-
 
 data class Cell(
     val isGreen: MutableState<Boolean> = mutableStateOf(false),
@@ -149,9 +145,6 @@ class GameBoard: ViewModel() {
                 }
             }
         }
-
         return false
     }
-
-
 }

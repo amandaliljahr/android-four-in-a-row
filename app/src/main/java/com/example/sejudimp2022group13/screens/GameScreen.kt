@@ -19,7 +19,6 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
-import androidx.compose.runtime.getValue
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -27,10 +26,8 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.NavController
 import com.example.sejudimp2022group13.dataclasses.GameBoard
@@ -40,7 +37,7 @@ import kotlinx.coroutines.launch
 
 
 @Composable
-fun GameScreen(navController: NavController, gameViewModel: GameViewModel, gameBoardViewModel: GameBoard = viewModel()) {
+fun GameScreen(navController: NavController, gameViewModel: GameViewModel) {
     val gameBoardState = gameViewModel.gameBoardState
     val coroutineScope = rememberCoroutineScope()
     val isPlayerTurn = gameViewModel.isPlayerTurn.collectAsState().value
@@ -93,7 +90,7 @@ fun GameScreen(navController: NavController, gameViewModel: GameViewModel, gameB
                                     else -> Color.White
                                 }),
                                 modifier = Modifier
-                                    .aspectRatio(1f) // Make the button a circle
+                                    .aspectRatio(1f)
                                     .weight(1f)
                                     .fillMaxHeight()
                                     .padding(4.dp)

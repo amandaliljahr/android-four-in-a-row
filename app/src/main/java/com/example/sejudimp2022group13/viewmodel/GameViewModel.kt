@@ -1,12 +1,7 @@
 package com.example.sejudimp2022group13.viewmodel
 
-import androidx.compose.runtime.MutableState
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.snapshots.SnapshotStateList
-import androidx.compose.ui.graphics.Color
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import androidx.navigation.NavController
 import com.example.sejudimp2022group13.dataclasses.Cell
 import com.example.sejudimp2022group13.dataclasses.GameBoard
 import io.garrit.android.multiplayer.ActionResult
@@ -45,18 +40,16 @@ class GameViewModel: ViewModel(), SupabaseCallback {
 
     private val gameBoard = GameBoard()
     private val _gameResult = MutableStateFlow<GameResult?>(null)
-    //val gameResult: StateFlow<GameResult?> = _gameResult
+
     // Callback that is set from GameScreen to handle navigation when game finishes
     var onNavigateToResultScreen: (GameResult) -> Unit = {}
 
     private val _isPlayerTurn = MutableStateFlow(false)
     val isPlayerTurn: StateFlow<Boolean> = _isPlayerTurn
 
-    // Access the state of the game board through the getBoard function
     val gameBoardState: List<List<Cell>>
         get() = gameBoard.gameGrid
 
-    // Calls gameFinish and sets the appropriate result (win or draw)
     suspend fun handleUserMove(column: Int) {
         println("handleUserMove 1 c: $column")
 
@@ -74,25 +67,18 @@ class GameViewModel: ViewModel(), SupabaseCallback {
         val playerInt = if (player.id == currentGame?.player1?.id) 1 else 2
         println("handleUserMove 4 playerInt: $playerInt")
 
-        // Call SupabaseService to send the turn to the opponent
-        // Handle the move locally in the game board
         if (gameBoard.makeMove(column, playerInt)) {
             println("handleUserMove 5")
-            // Check for connect four
             if (checkForConnectFour()) {
                 println("handleUserMove 6")
-                // Handle game over
-                SupabaseService.gameFinish(GameResult.LOSE) // Assuming it's a win
+                SupabaseService.gameFinish(GameResult.LOSE)
                 _gameResult.value = GameResult.WIN
                 onNavigateToResultScreen(GameResult.WIN)
             } else if (gameBoard.isFull()) {
                 println("handleUserMove 7")
-                // Handle draw condition after the opponent's move
                 SupabaseService.gameFinish(GameResult.DRAW)
                 _gameResult.value = GameResult.DRAW
                 onNavigateToResultScreen(GameResult.DRAW)
-                // Later on, add redirection to the ResultScreen for a draw.
-                // Example: navController.navigate(Screen.Result.route)
             } else {
                 _isPlayerTurn.value = false
                 println("handleUserMove 8")
@@ -101,16 +87,13 @@ class GameViewModel: ViewModel(), SupabaseCallback {
                 println("Releasing turn")
                 SupabaseService.releaseTurn()
             }
-            // Call SupabaseService to release turn at the end
         } else println("handleUserMove Invalid move")
     }
 
-    // Expose a method to check for connect four
     private fun checkForConnectFour(): Boolean {
         return gameBoard.checkForConnectFour()
     }
 
-    // Connection between the SupabaseService and GameViewModel
     init {
         SupabaseService.callbackHandler = this
     }
@@ -160,45 +143,33 @@ class GameViewModel: ViewModel(), SupabaseCallback {
 
     override suspend fun playerReadyHandler() {
         println("PlayerReadyHandler ${player?.id} ${currentGame?.player1?.id}")
-        // Handle player ready event if needed
         _isPlayerTurn.value = player?.id == currentGame?.player1?.id
         println("PlayerReadyHandler ${_isPlayerTurn.value}")
     }
 
-    //keep track of
     override suspend fun releaseTurnHandler() {
         println("Release turn handler")
         _isPlayerTurn.value = true
     }
 
     override suspend fun actionHandler(x: Int, y: Int) {
-        // Handle opponent's move (x, y) received from Supabase
-        // Update local game board or state accordingly
         println("actionHandler: $x")
-
         val playerInt = if (player?.id == currentGame?.player1?.id) 2 else 1
         println("actionHandler playerInt: $playerInt")
         gameBoard.makeMove(x, playerInt)
     }
 
     override suspend fun answerHandler(status: ActionResult) {
-        // Handle answer event if needed
-    }
 
-    //Updates gameResult state flow with provided game result
-    // Trigger the callback to navigate to the ResultScreen
+    }
 
     override suspend fun finishHandler(status: GameResult) {
         println("finishHandler $status")
         _gameResult.value = status
-        // Handle finish event if needed
         onNavigateToResultScreen(status)
     }
 
     fun resetGame() {
         gameBoard.reset()
     }
-
-
-
 }

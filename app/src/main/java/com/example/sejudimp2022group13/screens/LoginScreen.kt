@@ -14,7 +14,6 @@ import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextFieldColors
 import androidx.compose.material3.TextFieldDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -22,7 +21,6 @@ import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -35,8 +33,6 @@ import androidx.navigation.NavController
 import com.example.sejudimp2022group13.viewmodel.GameViewModel
 import io.garrit.android.multiplayer.Player
 import io.garrit.android.multiplayer.ServerState
-import kotlinx.coroutines.coroutineScope
-import kotlinx.coroutines.launch
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -71,14 +67,12 @@ fun LoginScreen(navController: NavController, gameViewModel: GameViewModel) {
             horizontalAlignment = Alignment.CenterHorizontally,
             verticalArrangement = Arrangement.Center
         ) {
-
             Text(
                 text = "Create Player",
                 fontSize = 25.sp,
                 fontWeight = FontWeight.Bold,
                 fontFamily = FontFamily.Serif,
                 )
-
             OutlinedTextField(
                 value = playerName,
                 onValueChange = {
@@ -91,7 +85,6 @@ fun LoginScreen(navController: NavController, gameViewModel: GameViewModel) {
                     .padding(8.dp),
                 colors = TextFieldDefaults.outlinedTextFieldColors(focusedBorderColor = Color.Black, unfocusedBorderColor = Color.White)
             )
-
             errorMessage?.let {
                 Text(
                     text = it,
@@ -99,7 +92,6 @@ fun LoginScreen(navController: NavController, gameViewModel: GameViewModel) {
                     modifier = Modifier.padding(8.dp)
                 )
             }
-
             Button(
                 onClick = {
                     if (playerName.isNotBlank()) {
@@ -119,8 +111,8 @@ fun LoginScreen(navController: NavController, gameViewModel: GameViewModel) {
                 Text(
                     text= "Go to Lobby",
                     fontSize = 18.sp,
-                    fontFamily = FontFamily.Serif,
-                    )
+                    fontFamily = FontFamily.Serif
+                )
             }
         }
     }

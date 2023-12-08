@@ -18,7 +18,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
@@ -30,10 +29,7 @@ import androidx.navigation.NavController
 import androidx.navigation.NavOptions
 import androidx.navigation.compose.currentBackStackEntryAsState
 import com.example.sejudimp2022group13.viewmodel.GameViewModel
-import io.garrit.android.multiplayer.GameResult
-import io.garrit.android.multiplayer.Player
 import io.garrit.android.multiplayer.ServerState
-import io.garrit.android.multiplayer.SupabaseService
 
 @Composable
 fun ResultScreen (navController: NavController, gameViewModel: GameViewModel){
@@ -72,9 +68,7 @@ fun ResultScreen (navController: NavController, gameViewModel: GameViewModel){
                 fontWeight = FontWeight.Bold,
                 fontFamily = FontFamily.Serif,
             )
-
             Spacer(modifier = Modifier.height(16.dp))
-
             when (result) {
                 "win" -> {
                     Text("Congratulations! You won!", fontSize = 25.sp)
@@ -88,22 +82,17 @@ fun ResultScreen (navController: NavController, gameViewModel: GameViewModel){
                 "surrender" -> {
                     Text("You surrendered.", fontSize = 25.sp)
                 }
-
                 else -> {
                     println("Unknown result! $result")
                 }
             }
-
             Spacer(modifier = Modifier.height(16.dp))
-
             Button(onClick = {
                 gameViewModel.leaveGame()
                 gameViewModel.player?.let {currentPlayer ->
                     gameViewModel.joinLobby(currentPlayer)
                 }
                 gameViewModel.resetGame()
-
-
                 val navOptions = NavOptions.Builder()
                     .setPopUpTo(Screen.Lobby.route, inclusive = true)
                     .build()
@@ -114,11 +103,9 @@ fun ResultScreen (navController: NavController, gameViewModel: GameViewModel){
             ) {
                 Text("Back to Lobby",
                     fontSize = 18.sp,
-                    fontFamily = FontFamily.Serif,
+                    fontFamily = FontFamily.Serif
                 )
             }
         }
     }
-
-
 }
