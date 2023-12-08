@@ -29,6 +29,7 @@ class MainActivity : ComponentActivity() {
         setContent {
 
             val navController = rememberNavController()
+
             val gameViewModel = GameViewModel()
 
             Sejudimp2022group13Theme {

@@ -6,6 +6,7 @@ import androidx.compose.runtime.snapshots.SnapshotStateList
 import androidx.compose.ui.graphics.Color
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import androidx.navigation.NavController
 import com.example.sejudimp2022group13.dataclasses.Cell
 import com.example.sejudimp2022group13.dataclasses.GameBoard
 import io.garrit.android.multiplayer.ActionResult
@@ -105,7 +106,7 @@ class GameViewModel: ViewModel(), SupabaseCallback {
     }
 
     // Expose a method to check for connect four
-    fun checkForConnectFour(): Boolean {
+    private fun checkForConnectFour(): Boolean {
         return gameBoard.checkForConnectFour()
     }
 
