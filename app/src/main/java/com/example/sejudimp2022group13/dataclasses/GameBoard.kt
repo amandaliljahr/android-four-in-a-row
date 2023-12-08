@@ -20,7 +20,7 @@ class GameBoard: ViewModel() {
 
     val gameGrid: List<List<Cell>> = createGameBoard()
 
-    public fun createGameBoard(): List<List<Cell>>{
+    private fun createGameBoard(): List<List<Cell>>{
         for (i in 0 until numRows) {
             val row = mutableListOf<Cell>()
             for (j in 0 until numColumns) {
@@ -31,6 +31,14 @@ class GameBoard: ViewModel() {
         return _board
     }
 
+    fun reset() {
+        for (row in 0 until numRows) {
+            for (col in 0 until numColumns) {
+                _board[row][col].isGreen.value = false
+                _board[row][col].isMagenta.value = false
+            }
+        }
+    }
 
     fun makeMove(column: Int, player: Int): Boolean {
         for (row in numRows - 1 downTo 0) {

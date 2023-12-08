@@ -194,6 +194,9 @@ class GameViewModel: ViewModel(), SupabaseCallback {
         onNavigateToResultScreen(status)
     }
 
+    fun resetGame() {
+        gameBoard.reset()
+    }
 
 
 

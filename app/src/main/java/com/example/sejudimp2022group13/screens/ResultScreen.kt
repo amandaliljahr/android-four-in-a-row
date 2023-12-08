@@ -77,6 +77,9 @@ fun ResultScreen (navController: NavController, gameViewModel: GameViewModel){
             gameViewModel.player?.let {currentPlayer ->
                 gameViewModel.joinLobby(currentPlayer)
             }
+            gameViewModel.resetGame()
+
+
             val navOptions = NavOptions.Builder()
                 .setPopUpTo(Screen.Lobby.route, inclusive = true)
                 .build()
