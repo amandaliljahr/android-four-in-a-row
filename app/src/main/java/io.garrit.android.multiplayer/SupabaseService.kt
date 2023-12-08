@@ -307,7 +307,6 @@ object SupabaseService {
     }
 
     suspend fun leaveGame() {
-        gameFinish(GameResult.SURRENDER)
         _gameJobs.forEach { it.cancel() }
         _gameJobs.clear()
         _game?.untrack()
