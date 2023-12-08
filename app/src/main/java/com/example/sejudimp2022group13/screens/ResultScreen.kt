@@ -19,7 +19,6 @@ import androidx.navigation.compose.currentBackStackEntryAsState
 import com.example.sejudimp2022group13.viewmodel.GameViewModel
 import io.garrit.android.multiplayer.GameResult
 
-
 @Composable
 fun ResultScreen (navController: NavController, gameViewModel: GameViewModel){
     val navBackStackEntry by navController.currentBackStackEntryAsState()

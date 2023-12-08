@@ -39,8 +39,8 @@ class MainActivity : ComponentActivity() {
                 ) {
                     val gradientBrush = Brush.verticalGradient(
                         colors = listOf(
-                            Color(0xFF800080),
-                            Color(0xFF0000FF)
+                            Color(0xFFEC94EC),
+                            Color(0xFF7C7CDA)
                         )
                     )
                     Box (
